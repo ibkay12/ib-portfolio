@@ -159,79 +159,160 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     stats: [],
     sections: [
       {
-        number: "01",
         title: "Context",
-        body: "Yahoo Mail serves about 48 million daily active users across desktop, iOS, Android, and mobile web. The AI Summaries Review looked at three surfaces where AI had been built into the product: summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps when opening a message, and quick-tap actions for high-signal emails like packages, orders, travel, and bills. All three ran on a shared model, which meant cost and quality were impossible to separate.",
-      },
-      {
-        number: "02",
-        title: "The Problem",
-        body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
-      },
-      {
-        number: "03",
-        title: "Discovery",
-        body: "The brief came with a cost mandate attached. AI inference at this scale was expensive, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
-      },
-      {
-        number: "04",
-        title: "The Hypothesis",
-        body: "If we move inbox list summaries to opt-out and message read to on-demand, users who want AI will find it and use it more intentionally, and users who don't will stop encountering it by surprise. The bet was that consented engagement would be higher quality than passive exposure, and that reducing inference volume would free up cost without meaningfully reducing value.",
-      },
-      {
-        number: "05",
-        title: "Design Decisions",
         content: [
           {
             type: "text",
-            body: "Where to put the Summarize button took real exploration. We tried below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation but it competed visually with the Visit site button already living in the message header. Consolidating everything into the message header solved it: Summarize, contextual actions like Check in or View bill, and Visit site all sit in one row. One place to look for everything the email can do.",
+            body: "Yahoo Mail serves about 48 million daily active users across desktop, iOS, Android, and mobile web. The AI Summaries Review looked at three surfaces where AI had been built into the product: summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps when opening a message, and contextual actions for high-signal emails like packages, orders, travel, and bills. All three ran on a shared model — a fine-tuned Qwen3 1.7B — which meant cost and quality were impossible to separate.",
           },
           {
             type: "image",
-            src: "/images/button-placement-explorations.png",
-            alt: "Button placement explorations below subject line vs message header",
-            caption: "Three placements explored. Message header won.",
-          },
-          {
-            type: "text",
-            body: "That header row introduced its own edge case. In the right pane preview the compressed reading view when the inbox list and message are shown side by side there isn't enough horizontal space to keep everything on one line. Rather than truncating or hiding buttons, the header reflows: contextual actions wrap to a second row, with Visit site sitting below. It looks intentional because the grouping logic stays intact. The buttons just stack instead of spreading.",
-          },
-          {
-            type: "image",
-            src: "/images/right-pane-preview.png",
-            alt: "Right pane preview showing wrapped message header at smaller width",
-            caption: "Same buttons, different layout. Grouping stays intact.",
-          },
-          {
-            type: "text",
-            body: "The onboarding moment needed to earn the opt-in, not just ask for it. A headline and a button isn't enough users had just had AI summaries turned off, and \"Turn on message summaries?\" means nothing without showing what it actually does. So the onboarding card animates through a real email: subject line first, then a shimmer transition into the summary text. On mobile it's a bottom sheet. On web it's a full-width banner at the top of the inbox.",
-          },
-          {
-            type: "video",
-            src: "/videos/onboarding-animation.mp4",
-            caption: "The onboarding animation shimmer transition from subject line to summary.",
-          },
-          {
-            type: "text",
-            body: "One note on process: I prototyped the onboarding animation using Claude Code in a Next.js file before engineering had started building. That let us see it move, test whether it communicated the right thing, and iterate on the motion all before it became an engineering problem.",
-          },
-          {
-            type: "image",
-            src: "/images/claude-code-prototype.png",
-            alt: "Claude Code prototype of the onboarding animation in Next.js",
-            caption: "Prototyped in Claude Code before engineering touched it.",
+            src: "/images/ai-summaries/inbox-list-web.png",
+            alt: "Yahoo Mail web inbox list with AI summaries active",
+            caption: "Web inbox list with AI summaries on — the before state.",
           },
         ],
       },
       {
-        number: "06",
-        title: "The Solution",
-        body: "Web message read: a Summarize button with a purple sparkle icon sits in the message header alongside Quick Tap actions and the sender's primary CTA. Everything AI-powered lives in one row. Mobile message read: same pattern Summarize in the message header, loads the TLDR card on demand, with a two-tap opt-in for users who want automatic summaries. Web and mobile inbox list: standard subject lines and snippets restored as default, an opt-out toggle in settings, and an onboarding bottom sheet for new users. Quick Tap actions Check in, View bill, Manage order, Add to calendar stay on across all surfaces.",
+        title: "The Problem",
+        content: [
+          {
+            type: "text",
+            body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps — none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse — a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/message-read-before.png",
+            alt: "Message read view with automatic TLDR card showing",
+            caption: "Automatic TLDR on message read — the default state before this project.",
+          },
+        ],
       },
       {
-        number: "07",
+        title: "Discovery",
+        content: [
+          {
+            type: "text",
+            body: "The brief came with a cost mandate attached. AI inference at this scale was expensive, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction — people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
+          },
+        ],
+      },
+      {
+        title: "The Hypothesis",
+        content: [
+          {
+            type: "text",
+            body: "If we move inbox list summaries to opt-out and message read to on-demand, users who want AI will find it and use it more intentionally, and users who don't will stop encountering it by surprise. The bet was that consented engagement would be higher quality than passive exposure, and that reducing inference volume would free up cost without meaningfully reducing value. After a user taps Summarize twice, surface an opt-in to enable automatic summaries — turning repeated use into a real preference signal rather than an assumed one.",
+          },
+        ],
+      },
+      {
+        title: "Design Decisions",
+        content: [
+          {
+            type: "subheading",
+            text: "Finding the right home for Summarize",
+          },
+          {
+            type: "text",
+            body: "Where to put the Summarize button took real exploration. We tried below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation — but it competed visually with the Visit site button already living in the message header. Consolidating everything into the message header solved it: Summarize, contextual actions like Check in or View bill, and Visit site all sit in one row. One place to look for everything the email can do.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/button-placement-explorations.png",
+            alt: "Button placement explorations — below subject line vs message header",
+            caption: "Three placements explored. Message header won.",
+          },
+          {
+            type: "subheading",
+            text: "Designing for the right pane",
+          },
+          {
+            type: "text",
+            body: "That header row introduced its own edge case. In the right pane preview — the compressed reading view when the inbox list and message are shown side by side — there isn't enough horizontal space to keep everything on one line. Rather than truncating or hiding buttons, the header reflows: contextual actions wrap to a second row, with Visit site sitting below. It looks intentional because the grouping logic stays intact. The buttons just stack instead of spreading.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/right-pane-preview.png",
+            alt: "Right pane preview showing wrapped message header at smaller width",
+            caption: "Same buttons, different layout. Grouping stays intact.",
+          },
+          {
+            type: "subheading",
+            text: "Earning the opt-in",
+          },
+          {
+            type: "text",
+            body: "The onboarding moment needed to earn the opt-in, not just ask for it. A headline and a button isn't enough — users had just had AI summaries turned off, and \"Turn on message summaries?\" means nothing without showing what it actually does. So the onboarding card animates through a real email: subject line first, then a shimmer transition into the summary text. On mobile it's a bottom sheet. On web it's a full-width banner at the top of the inbox.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/onboarding-web.png",
+            alt: "Web onboarding banner with before/after animation",
+            caption: "Web onboarding banner — value demonstrated, not described.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/onboarding-mobile.png",
+            alt: "Mobile onboarding bottom sheet",
+            caption: "Mobile bottom sheet — same idea, adapted to the surface.",
+          },
+          {
+            type: "subheading",
+            text: "Prototyping with Claude Code",
+          },
+          {
+            type: "text",
+            body: "I built the onboarding animation using Claude Code in a Next.js file before engineering had started building. That let us see it move, test whether it communicated the right thing, and iterate on the motion — all before it became an engineering problem.",
+          },
+          {
+            type: "video",
+            src: "/videos/ai-summaries/onboarding-prototype.mp4",
+            caption: "The prototype I built in Claude Code — shimmer transition from subject line to summary.",
+          },
+        ],
+      },
+      {
+        title: "The Solution",
+        content: [
+          {
+            type: "text",
+            body: "Four surfaces, two platforms. Web and mobile inbox list: standard subject lines and snippets restored as default, with an onboarding entry point for new users. Web and mobile message read: a Summarize button in the message header loads the TLDR card on demand, sitting alongside contextual actions and the sender's primary CTA. After two taps, users are offered the option to enable automatic summaries going forward.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/solution-web-inbox.png",
+            alt: "Web inbox list — default state with summaries off",
+            caption: "Web inbox — summaries off by default, standard snippets restored.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/solution-web-message-read.png",
+            alt: "Web message read with Summarize button in message header",
+            caption: "Web message read — Summarize lives in the message header.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/solution-mobile-inbox.png",
+            alt: "Mobile inbox list",
+            caption: "Mobile inbox — same opt-out model.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/solution-mobile-message-read.png",
+            alt: "Mobile message read with Summarize button",
+            caption: "Mobile message read — on-demand, same pattern as web.",
+          },
+        ],
+      },
+      {
         title: "Reflection",
-        body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
+        content: [
+          {
+            type: "text",
+            body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models — a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
+          },
+        ],
       },
     ],
   },
@@ -240,8 +321,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 type ContentBlock =
   | { type: "text"; body: string }
   | { type: "image"; src: string; alt: string; caption?: string }
-  | { type: "video"; src: string; caption?: string };
-type Section = { number: string; title: string; body?: string; content?: ContentBlock[] };
+  | { type: "video"; src: string; caption?: string }
+  | { type: "subheading"; text: string };
+type Section = { number?: string; title: string; body?: string; content?: ContentBlock[] };
 type Stat = { label: string; value: string };
 type CaseStudy = {
   title: string;
@@ -356,10 +438,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             borderBottom: "1px solid var(--border)",
             alignItems: "start",
           }}>
-            <div>
-              <div className="section-number">{section.number}</div>
-            </div>
-            <div>
+            {section.number && (
+              <div>
+                <div className="section-number">{section.number}</div>
+              </div>
+            )}
+            <div style={!section.number ? { gridColumn: "2" } : undefined}>
               <h2 style={{
                 fontSize: "1.5rem",
                 fontWeight: 400,
@@ -374,8 +458,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </p>
               )}
               {section.content && section.content.map((block, j) => {
+                if (block.type === "subheading") return (
+                  <h3 key={j} style={{ fontSize: "0.95rem", fontWeight: 500, letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--text)", marginTop: j === 0 ? 0 : "2.5rem", marginBottom: "0.75rem" }}>
+                    {block.text}
+                  </h3>
+                );
                 if (block.type === "text") return (
-                  <p key={j} style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: 560, marginTop: j === 0 ? 0 : "2rem" }}>
+                  <p key={j} style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: 560, marginTop: j === 0 ? 0 : "1.25rem" }}>
                     {block.body}
                   </p>
                 );
