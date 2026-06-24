@@ -36,8 +36,8 @@ const WORK = [
     stat: "+5.83% folder open rate",
   },
   {
-    slug: "smart-features",
-    title: "Smart Features",
+    slug: "ai-summaries-review",
+    title: "AI Summaries Review",
     description: "Bringing AI-powered email intelligence to the surface — designing for trust and relevance.",
     tags: ["AI", "Mail Intelligence", "Growth"],
     year: "2025",

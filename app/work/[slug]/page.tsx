@@ -150,65 +150,60 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       },
     ],
   },
-  "smart-features": {
-    title: "Smart Features",
-    description: "Bringing AI-powered email intelligence to the surface — designing for trust, timing, and relevance.",
+  "ai-summaries-review": {
+    title: "AI Summaries Review",
+    description: "Rethinking how Yahoo Mail surfaces AI features — moving from default-on to user-consented, and from automatic to on-demand.",
     role: "Lead Product Designer",
     timeline: "2025",
     tags: ["AI", "Mail Intelligence", "Growth"],
     stats: [
-      { label: "Receipts/packages views", value: "+7.8–9.8%" },
+      { label: "Receipts & packages views", value: "+7.8-9.8%" },
     ],
     sections: [
       {
         number: "01",
         title: "Context",
-        body: "Yahoo Mail serves ~48 million daily active users across desktop, iOS, Android, and mobile web. The Smart Features project sits inside a broader Mail Intelligence initiative — using AI to surface what matters inside the inbox without users having to open every email. The features in scope: AI summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps on message read, and quick-tap actions for high-signal email categories like packages, orders, travel, and bills. All three run on a shared model — a fine-tuned Qwen3 1.7B — which made the cost and quality questions inseparable.",
+        body: "Yahoo Mail serves about 48 million daily active users across desktop, iOS, Android, and mobile web. The AI Summaries Review looked at three surfaces where AI had been built into the product: summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps when opening a message, and quick-tap actions for high-signal emails like packages, orders, travel, and bills. All three ran on a shared model — a fine-tuned Qwen3 1.7B — which meant cost and quality were impossible to separate.",
       },
       {
         number: "02",
         title: "The Problem",
-        body: "Every feature was on by default. Users got AI summaries in their inbox list, automatic TLDRs when they opened a message, and AI-generated next steps — all without being asked. Qualitative feedback showed users didn't like not having a choice. Two quality incidents made it concrete: a school principal reported a misleading summary to Customer Care, and a separate user flagged a highly incorrect summary on a sensitive email. The accuracy issues weren't limited to one email category — events, bills, travel, tasks all had their share. At ~48M DAU, any error rate means millions of people encountering a wrong summary. The default opt-in model was eroding trust in features that, when they worked, were genuinely useful.",
-      },
-      {
-        number: "03",
-        title: "My Role",
-        body: "Lead designer across all three surfaces — inbox list, message read, and Catch-up — on both web and mobile. I owned the end-to-end design strategy and the handoff spec, navigating decisions across Core XP, Mail Intelligence, and engineering. The project touched 11+ stakeholders before a line of code was written.",
+        body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps — none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse — a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
       },
       {
         number: "04",
         title: "Discovery",
-        body: "The brief came with a cost mandate: AI inference at scale is expensive, and running summaries for every user on every email by default wasn't sustainable. But the user signal we already had pointed in the same direction — people wanted control. Earlier experiment data showed AI summaries drove a +14.56% increase in message open rates, which meant the feature had real value. The problem wasn't the AI. It was the imposition. Both the business problem and the user problem had the same solution: user-consented AI.",
+        body: "The brief came with a cost mandate attached. AI inference at this scale wasn't cheap, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction — people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
       },
       {
         number: "06",
         title: "The Pivot",
-        body: "The initial framing was a single on/off toggle for AI summaries. But as we got deeper into the design, it became clear that inbox list and message read are fundamentally different contexts. In the inbox list, a user is scanning — the summary helps them decide whether to open. In message read, they've already committed — the summary is a convenience, not a gating decision. A single toggle flattened that distinction. We split the model: opt-out for inbox list (users who want summaries can turn them on), on-demand for message read (a 'Summarize' button replaces the automatic TLDR card). Quick Taps and structured extraction cards — packages, orders, bills — stayed on by default. The cuts were surgical.",
+        body: "Early thinking was a single on/off toggle for AI summaries across the board. But the more we looked at it, the more obvious it was that inbox list and message read are doing completely different jobs. In the inbox list, a user is scanning, deciding whether to open something. In message read, they've already committed. A summary there is a convenience, not a decision aid. One toggle flattened that distinction. We split the model: opt-out for inbox list, on-demand for message read. Quick Taps and structured extraction cards — packages, orders, bills — stayed on by default. They're tied to specific email categories, not free-form AI generation, and they perform. The cuts were surgical.",
       },
       {
         number: "07",
         title: "The Hypothesis",
-        body: "If we move inbox list summaries to opt-out and message read to on-demand, users who value AI will still find and use it — and users who don't will no longer have it imposed. Trust improves, inference cost drops, and the feature earns engagement rather than generating it passively. After a user taps 'Summarize' twice, we surface an opt-in to enable automatic summaries for their account — turning repeated use into a durable preference signal.",
+        body: "Move inbox list summaries to opt-out and message read to on-demand. Users who genuinely want AI will seek it out and use it. Users who don't will no longer have it imposed on them. Trust improves, inference cost drops, and the feature earns its engagement rather than generating it passively. After a user taps Summarize twice, surface an opt-in to enable automatic summaries for their account — turning repeated use into a real preference signal rather than an assumed one.",
       },
       {
         number: "08",
         title: "Design Decisions",
-        body: "Inbox list: users are opted out by default. An onboarding moment surfaces the feature for new users with a before/after animation — showing what the inbox looks like with summaries before asking for consent. The animation is the value proposition. Message read: the automatic TLDR card is replaced with a 'Summarize ✦' button below the subject line. One tap, summary appears. The spinning star icon signals AI without labeling it. Two taps triggers an opt-in prompt for users who clearly want automatic summaries. Quick Taps (Check in, View bill, Manage order, Add to calendar) stay on — they're tied to structured email categories, not free-form AI generation, and they perform.",
+        body: "Inbox list: users are opted out by default. An onboarding moment introduces the feature to new users through a before/after animation showing what the inbox looks like with summaries — the animation is the value proposition, not a paragraph of copy. Message read: the automatic TLDR card is replaced with a Summarize button below the subject line. One tap, summary appears. The spinning star icon signals AI without over-explaining it. Two taps triggers an opt-in prompt for users who clearly want the automatic experience. Quick Taps stay on — Check in, View bill, Manage order, Add to calendar. They work.",
       },
       {
         number: "09",
         title: "The Solution",
-        body: "Four surfaces, two platforms. Mobile inbox list: opt-out toggle in settings, onboarding bottom sheet for new users. Mobile message read: 'Summarize ✦' button that loads the TLDR card on demand, with a two-tap opt-in path. Web inbox list: standard subject lines and snippets restored as default, with contextual Quick Tap actions preserved inline. Web message read: same on-demand summarization pattern as mobile. The AI model — Qwen3 1.7B — is decoupled from actionable next steps as part of this work, so each capability can be managed independently going forward.",
+        body: "Four surfaces, two platforms. Mobile inbox list: an opt-out toggle in settings, an onboarding bottom sheet for new users. Mobile message read: a Summarize button that loads the TLDR card on demand, with a two-tap opt-in path for users who want it automatic. Web inbox list: standard subject lines and snippets restored as default, contextual Quick Tap actions preserved inline. Web message read: same on-demand pattern as mobile. As part of this work, the AI model is decoupled from actionable next steps so each can be managed independently going forward.",
       },
       {
         number: "10",
         title: "Impact",
-        body: "+7.8–9.8% increase in receipts and packages views — an early signal that opted-in users engage with smart features more meaningfully than users who had them by default. Full experiment results are ongoing. The reduced inference volume from moving to on-demand also frees budget to run higher-quality models for the features that remain always-on.",
+        body: "7.8 to 9.8% increase in receipts and packages views — an early signal that users who opt into AI features engage with them more meaningfully than users who had them by default. Full experiment results are still running. The reduction in inference volume from moving to on-demand also frees up budget to run better models for the features that stay always-on.",
       },
       {
         number: "11",
         title: "Reflection",
-        body: "The cost-savings mandate and the user trust problem pointed to exactly the same solution, which made stakeholder alignment unusually smooth. The harder design work was recognizing that inbox list and message read needed different interaction models — a single toggle felt right until we looked closely at what each surface was actually doing for users. The two-tap opt-in path for automatic summaries is the detail I'm most proud of: it turns genuine engagement into consent, rather than asking users to make a decision before they know whether they want the feature. At ~48M DAU, designing AI features means designing for trust. The feature only works if people believe it's working for them.",
+        body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models — a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
       },
     ],
   },
@@ -393,6 +388,6 @@ export function generateStaticParams() {
     { slug: "new-user-onboarding" },
     { slug: "search-by-sender" },
     { slug: "menu-clarity" },
-    { slug: "smart-features" },
+    { slug: "ai-summaries-review" },
   ];
 }
