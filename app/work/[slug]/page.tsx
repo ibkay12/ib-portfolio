@@ -163,7 +163,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         { label: "Platform", value: "Web, iOS, Android, Mobile Web" },
         { label: "Role", value: "Product Designer" },
         { label: "Year", value: "2026" },
-        { label: "Status", value: "In experiment" },
       ],
     },
     sections: [
