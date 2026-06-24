@@ -181,7 +181,47 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "05",
         title: "Design Decisions",
-        body: "Starting on web, the first question for message read was where the Summarize button should live. We explored placement below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation — but it created a visual conflict with the Quick Tap buttons already living in the message header. Consolidating everything in the message header resolved it: Summarize, Quick Taps like Add to calendar, and the Visit site CTA all sit in the same row. It's a single scan point for every AI-powered action in the message. On mobile the same logic applied — the Summarize button appears in the message header, keeping all contextual actions together. For the inbox list, the decision was simpler: restore standard subject lines and snippets as default, add an opt-out toggle in settings, and design an onboarding moment for new users. The onboarding bottom sheet shows a before/after animation of what the inbox looks like with summaries, so the value is demonstrated rather than described before we ask for consent. Quick Taps stayed on throughout — they're structured extractions tied to specific email categories, not free-form AI, and they were performing.",
+        content: [
+          {
+            type: "text",
+            body: "Where to put the Summarize button took real exploration. We tried below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation — but it competed visually with the Visit site button already living in the message header. Consolidating everything into the message header solved it: Summarize, contextual actions like Check in or View bill, and Visit site all sit in one row. One place to look for everything the email can do.",
+          },
+          {
+            type: "image",
+            src: "/images/button-placement-explorations.png",
+            alt: "Button placement explorations — below subject line vs message header",
+            caption: "Three placements explored. Message header won.",
+          },
+          {
+            type: "text",
+            body: "That header row introduced its own edge case. In the right pane preview — the compressed reading view when the inbox list and message are shown side by side — there isn't enough horizontal space to keep everything on one line. Rather than truncating or hiding buttons, the header reflows: contextual actions wrap to a second row, with Visit site sitting below. It looks intentional because the grouping logic stays intact. The buttons just stack instead of spreading.",
+          },
+          {
+            type: "image",
+            src: "/images/right-pane-preview.png",
+            alt: "Right pane preview showing wrapped message header at smaller width",
+            caption: "Same buttons, different layout. Grouping stays intact.",
+          },
+          {
+            type: "text",
+            body: "The onboarding moment needed to earn the opt-in, not just ask for it. A headline and a button isn't enough — users had just had AI summaries turned off, and \"Turn on message summaries?\" means nothing without showing what it actually does. So the onboarding card animates through a real email: subject line first, then a shimmer transition into the summary text. On mobile it's a bottom sheet. On web it's a full-width banner at the top of the inbox.",
+          },
+          {
+            type: "video",
+            src: "/videos/onboarding-animation.mp4",
+            caption: "The onboarding animation — shimmer transition from subject line to summary.",
+          },
+          {
+            type: "text",
+            body: "One note on process: I prototyped the onboarding animation using Claude Code in a Next.js file before engineering had started building. That let us see it move, test whether it communicated the right thing, and iterate on the motion — all before it became an engineering problem.",
+          },
+          {
+            type: "image",
+            src: "/images/claude-code-prototype.png",
+            alt: "Claude Code prototype of the onboarding animation in Next.js",
+            caption: "Prototyped in Claude Code before engineering touched it.",
+          },
+        ],
       },
       {
         number: "06",
@@ -197,7 +237,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   },
 };
 
-type Section = { number: string; title: string; body: string };
+type ContentBlock =
+  | { type: "text"; body: string }
+  | { type: "image"; src: string; alt: string; caption?: string }
+  | { type: "video"; src: string; caption?: string };
+type Section = { number: string; title: string; body?: string; content?: ContentBlock[] };
 type Stat = { label: string; value: string };
 type CaseStudy = {
   title: string;
@@ -324,29 +368,35 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               }}>
                 {section.title}
               </h2>
-              <p style={{
-                fontSize: "1rem",
-                lineHeight: 1.75,
-                color: "var(--muted)",
-                maxWidth: 560,
-              }}>
-                {section.body}
-              </p>
-              {/* Image placeholder */}
-              <div style={{
-                marginTop: "2rem",
-                background: "var(--border)",
-                borderRadius: 4,
-                height: 280,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                opacity: 0.4,
-              }}>
-                <span style={{ fontSize: 13, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--muted)" }}>
-                  Image — {section.title}
-                </span>
-              </div>
+              {section.body && (
+                <p style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: 560 }}>
+                  {section.body}
+                </p>
+              )}
+              {section.content && section.content.map((block, j) => {
+                if (block.type === "text") return (
+                  <p key={j} style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: 560, marginTop: j === 0 ? 0 : "2rem" }}>
+                    {block.body}
+                  </p>
+                );
+                if (block.type === "image") return (
+                  <figure key={j} style={{ marginTop: "2rem", marginBottom: 0 }}>
+                    <img src={block.src} alt={block.alt} style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+                if (block.type === "video") return (
+                  <figure key={j} style={{ marginTop: "2rem", marginBottom: 0 }}>
+                    <video src={block.src} controls style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+                return null;
+              })}
             </div>
           </section>
         ))}
