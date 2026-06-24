@@ -398,18 +398,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </h1>
 
         {cs.summary ? (
-          <>
-            <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.7, marginBottom: "2.5rem", fontWeight: 300 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "4rem", alignItems: "start", marginBottom: "2.5rem" }}>
+            <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.7, fontWeight: 300 }}>
               {cs.summary.description}
             </p>
-            <div style={{
-              display: "flex",
-              gap: "3rem",
-              borderTop: "1px solid var(--border)",
-              borderBottom: "1px solid var(--border)",
-              padding: "1.25rem 0",
-              flexWrap: "wrap",
-            }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", minWidth: 200 }}>
               {cs.summary.meta.map(m => (
                 <div key={m.label}>
                   <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{m.label}</p>
@@ -417,7 +410,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 </div>
               ))}
             </div>
-          </>
+          </div>
         ) : (
           <>
             <p style={{ fontSize: "1.1rem", color: "var(--muted)", lineHeight: 1.6, maxWidth: 540, fontWeight: 300, marginBottom: "2.5rem" }}>
