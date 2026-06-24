@@ -161,7 +161,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "01",
         title: "Context",
-        body: "Yahoo Mail serves about 48 million daily active users across desktop, iOS, Android, and mobile web. The AI Summaries Review looked at three surfaces where AI had been built into the product: summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps when opening a message, and quick-tap actions for high-signal emails like packages, orders, travel, and bills. All three ran on a shared model — a fine-tuned Qwen3 1.7B — which meant cost and quality were impossible to separate.",
+        body: "Yahoo Mail serves about 48 million daily active users across desktop, iOS, Android, and mobile web. The AI Summaries Review looked at three surfaces where AI had been built into the product: summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps when opening a message, and quick-tap actions for high-signal emails like packages, orders, travel, and bills. All three ran on a shared model, which meant cost and quality were impossible to separate.",
       },
       {
         number: "02",
