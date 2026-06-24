@@ -161,7 +161,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       src: "/images/ai-summaries/hero.png",
       alt: "Yahoo Mail AI Summaries Review",
     },
-    intro: "Yahoo Mail had AI summaries on by default across inbox list, message read, and catch-up. This project rethought that model entirely — not by removing AI, but by giving users control over when and how it shows up.",
     summary: {
       description: "Yahoo Mail had AI summaries on by default across three surfaces — inbox list, message read, and catch-up — for 48 million daily users. I led the end-to-end design to move from a default-on model to user-consented AI: opt-out for inbox list, on-demand for message read. The work spanned web and mobile, included an onboarding animation I prototyped using Claude Code, and is currently in experiment.",
       meta: [
