@@ -360,7 +360,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
       {/* Nav */}
       <nav style={{
-        maxWidth: 860,
+        
         margin: "0 auto",
         padding: "1.5rem 2rem",
         display: "flex",
@@ -377,7 +377,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </nav>
 
       {/* Case study header */}
-      <header style={{ maxWidth: 860, margin: "0 auto", padding: "4rem 2rem 3rem" }}>
+      <header style={{  margin: "0 auto", padding: "4rem 2rem 3rem" }}>
         <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1.5rem" }}>
           {cs.tags.map(tag => (
             <span key={tag} style={{
@@ -454,14 +454,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {/* Hero image */}
       {cs.heroImage && (
-        <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 2rem", marginBottom: "3rem" }}>
+        <div style={{  margin: "0 auto", padding: "0 2rem", marginBottom: "3rem" }}>
           <img src={cs.heroImage.src} alt={cs.heroImage.alt} style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
         </div>
       )}
 
       {/* Intro */}
       {cs.intro && (
-        <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 2rem" }}>
+        <div style={{  margin: "0 auto", padding: "0 2rem" }}>
           <p style={{ fontSize: "1.1rem", lineHeight: 1.8, maxWidth: 600, fontWeight: 300, color: "var(--muted)", marginBottom: "4rem" }}>
             {cs.intro}
           </p>
@@ -469,7 +469,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       )}
 
       {/* Case study body */}
-      <main style={{ maxWidth: 860, margin: "0 auto", padding: "0 2rem 6rem" }}>
+      <main style={{  margin: "0 auto", padding: "0 2rem 6rem" }}>
         {cs.sections.map((section, i) => (
           <section key={i} style={{
             padding: "5rem 0",
@@ -528,7 +528,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       {/* Footer */}
       <footer style={{
         borderTop: "1px solid var(--border)",
-        maxWidth: 860,
+        
         margin: "0 auto",
         padding: "2rem",
         display: "flex",

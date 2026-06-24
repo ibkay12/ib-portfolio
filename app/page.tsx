@@ -41,7 +41,7 @@ export default function Home() {
     <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
       {/* Nav */}
       <nav style={{
-        maxWidth: 860,
+        
         margin: "0 auto",
         padding: "1.5rem 2rem",
         display: "flex",
@@ -70,7 +70,7 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section style={{ maxWidth: 860, margin: "0 auto", padding: "5rem 2rem 4rem" }}>
+      <section style={{  margin: "0 auto", padding: "5rem 2rem 4rem" }}>
         <p style={{
           fontSize: 13,
           letterSpacing: "0.1em",
@@ -118,7 +118,7 @@ export default function Home() {
       </section>
 
       {/* Work */}
-      <section id="work" style={{ maxWidth: 860, margin: "0 auto", padding: "2rem 2rem 6rem" }}>
+      <section id="work" style={{  margin: "0 auto", padding: "2rem 2rem 6rem" }}>
         <div style={{ borderTop: "1px solid var(--border)", paddingTop: "2rem" }}>
           {WORK.map((project, i) => (
             <WorkCard key={project.slug} project={project} index={i} />
@@ -129,7 +129,7 @@ export default function Home() {
       {/* Footer */}
       <footer style={{
         borderTop: "1px solid var(--border)",
-        maxWidth: 860,
+        
         margin: "0 auto",
         padding: "2rem",
         display: "flex",
