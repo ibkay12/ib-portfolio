@@ -431,19 +431,12 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <main style={{ maxWidth: 860, margin: "0 auto", padding: "2rem 2rem 6rem" }}>
         {cs.sections.map((section, i) => (
           <section key={i} style={{
-            display: "grid",
-            gridTemplateColumns: "8rem 1fr",
-            gap: "2rem",
             padding: "4rem 0",
-            borderBottom: "1px solid var(--border)",
-            alignItems: "start",
           }}>
             {section.number && (
-              <div>
-                <div className="section-number">{section.number}</div>
-              </div>
+              <div className="section-number" style={{ marginBottom: "1rem" }}>{section.number}</div>
             )}
-            <div style={!section.number ? { gridColumn: "2" } : undefined}>
+            <div>
               <h2 style={{
                 fontSize: "1.5rem",
                 fontWeight: 400,
@@ -453,7 +446,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 {section.title}
               </h2>
               {section.body && (
-                <p style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: 560 }}>
+                <p style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: "100%" }}>
                   {section.body}
                 </p>
               )}
@@ -464,7 +457,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   </h3>
                 );
                 if (block.type === "text") return (
-                  <p key={j} style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: 560, marginTop: j === 0 ? 0 : "1.25rem" }}>
+                  <p key={j} style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: "100%", marginTop: j === 0 ? 0 : "1.25rem" }}>
                     {block.body}
                   </p>
                 );
