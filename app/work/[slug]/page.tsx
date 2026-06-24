@@ -165,7 +165,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     summary: {
       description: "Yahoo Mail had AI summaries on by default across three surfaces — inbox list, message read, and catch-up — for 48 million daily users. I led the end-to-end design to move from a default-on model to user-consented AI: opt-out for inbox list, on-demand for message read. The work spanned web and mobile, included an onboarding animation I prototyped using Claude Code, and is currently in experiment.",
       meta: [
-        { label: "Platform", value: "Web, iOS, Android, Mobile Web" },
+        { label: "Platform", value: "Web, iOS, Android" },
         { label: "Role", value: "Product Designer" },
         { label: "Year", value: "2026" },
       ],
