@@ -13,29 +13,6 @@ const TICKER_ITEMS = [
 
 const WORK = [
   {
-    slug: "new-user-onboarding",
-    title: "New User Onboarding",
-    description: "Designing a first-run experience that increases activation and long-term retention.",
-    tags: ["Growth", "Onboarding", "Experiment"],
-    year: "2024",
-  },
-  {
-    slug: "search-by-sender",
-    title: "Search by Sender",
-    description: "A new search behavior that lets users find emails by who sent them.",
-    tags: ["Search", "Experiment", "Growth"],
-    year: "2024",
-    stat: "+4.95% successful searches",
-  },
-  {
-    slug: "menu-clarity",
-    title: "Menu Clarity / Orbit",
-    description: "Redesigning Yahoo Mail's navigation as part of a full product redesign.",
-    tags: ["Systems", "Navigation", "Experiment"],
-    year: "2023",
-    stat: "+5.83% folder open rate",
-  },
-  {
     slug: "ai-summaries-review",
     title: "AI Summaries Review",
     description: "Bringing AI-powered email intelligence to the surface — designing for trust and relevance.",
