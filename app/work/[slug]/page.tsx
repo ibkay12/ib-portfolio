@@ -333,7 +333,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 
 type ContentBlock =
   | { type: "text"; body: string }
-  | { type: "image"; src: string; alt: string; caption?: string; size?: "full" | "contained" }
+  | { type: "image"; src: string; alt: string; caption?: string }
   | { type: "video"; src: string; caption?: string }
   | { type: "subheading"; text: string };
 type Section = { number?: string; title: string; body?: string; content?: ContentBlock[] };
@@ -474,7 +474,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         {cs.sections.map((section, i) => (
           <section key={i} style={{
             padding: "5rem 0",
-            borderTop: i === 0 ? undefined : "1px solid var(--border)",
           }}>
             {section.number && (
               <div className="section-number" style={{ marginBottom: "1rem" }}>{section.number}</div>
@@ -504,17 +503,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     {block.body}
                   </p>
                 );
-                if (block.type === "image") {
-                  const isFull = block.size === "full";
-                  return (
-                    <figure key={j} style={{ marginTop: "2rem", marginBottom: 0, ...(isFull ? { width: "100vw", position: "relative", left: "50%", transform: "translateX(-50%)" } : {}) }}>
-                      <img src={block.src} alt={block.alt} style={{ width: "100%", display: "block", background: "var(--border)", ...(isFull ? {} : { borderRadius: 4 }) }} />
-                      {block.caption && (
-                        <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", ...(isFull ? { maxWidth: 860, margin: "0.5rem auto 0", padding: "0 2rem" } : {}) }}>{block.caption}</figcaption>
-                      )}
-                    </figure>
-                  );
-                }
+                if (block.type === "image") return (
+                  <figure key={j} style={{ marginTop: "2.5rem", marginBottom: "2.5rem" }}>
+                    <img src={block.src} alt={block.alt} style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
                 if (block.type === "video") return (
                   <figure key={j} style={{ marginTop: "2rem", marginBottom: 0 }}>
                     <video src={block.src} controls style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
