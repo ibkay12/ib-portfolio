@@ -176,7 +176,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "04",
         title: "The Hypothesis",
-        body: "Move inbox list summaries to opt-out and message read to on-demand. Users who genuinely want AI will seek it out and use it. Users who don't will no longer have it imposed on them. Trust improves, inference cost drops, and the feature earns its engagement rather than generating it passively.",
+        body: "If we move inbox list summaries to opt-out and message read to on-demand, users who want AI will find it and use it more intentionally, and users who don't will stop encountering it by surprise. The bet was that consented engagement would be higher quality than passive exposure, and that reducing inference volume would free up cost without meaningfully reducing value.",
       },
       {
         number: "05",
