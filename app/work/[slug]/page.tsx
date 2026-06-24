@@ -156,9 +156,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     role: "Lead Product Designer",
     timeline: "2025",
     tags: ["AI", "Mail Intelligence", "Growth"],
-    stats: [
-      { label: "Receipts & packages views", value: "+7.8-9.8%" },
-    ],
+    stats: [],
     sections: [
       {
         number: "01",
@@ -171,37 +169,27 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps — none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse — a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
       },
       {
-        number: "04",
+        number: "03",
         title: "Discovery",
-        body: "The brief came with a cost mandate attached. AI inference at this scale wasn't cheap, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction — people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
+        body: "The brief came with a cost mandate attached. AI inference at this scale was expensive, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction — people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
+      },
+      {
+        number: "04",
+        title: "The Hypothesis",
+        body: "Move inbox list summaries to opt-out and message read to on-demand. Users who genuinely want AI will seek it out and use it. Users who don't will no longer have it imposed on them. Trust improves, inference cost drops, and the feature earns its engagement rather than generating it passively. After a user taps Summarize twice, surface an opt-in to enable automatic summaries — turning repeated use into a real preference signal rather than an assumed one.",
+      },
+      {
+        number: "05",
+        title: "Design Decisions",
+        body: "Inbox list: users are opted out by default. An onboarding moment introduces the feature to new users through a before/after animation showing what the inbox looks like with summaries — the animation is the value proposition, not a paragraph of copy. Message read: the automatic TLDR card is replaced with a Summarize button below the subject line. One tap, summary appears. The spinning star icon signals AI without over-explaining it. Two taps triggers an opt-in prompt for users who clearly want the automatic experience. Quick Taps stay on — Check in, View bill, Manage order, Add to calendar. They work, and they're tied to specific email categories rather than free-form AI generation.",
       },
       {
         number: "06",
-        title: "The Pivot",
-        body: "Early thinking was a single on/off toggle for AI summaries across the board. But the more we looked at it, the more obvious it was that inbox list and message read are doing completely different jobs. In the inbox list, a user is scanning, deciding whether to open something. In message read, they've already committed. A summary there is a convenience, not a decision aid. One toggle flattened that distinction. We split the model: opt-out for inbox list, on-demand for message read. Quick Taps and structured extraction cards — packages, orders, bills — stayed on by default. They're tied to specific email categories, not free-form AI generation, and they perform. The cuts were surgical.",
-      },
-      {
-        number: "07",
-        title: "The Hypothesis",
-        body: "Move inbox list summaries to opt-out and message read to on-demand. Users who genuinely want AI will seek it out and use it. Users who don't will no longer have it imposed on them. Trust improves, inference cost drops, and the feature earns its engagement rather than generating it passively. After a user taps Summarize twice, surface an opt-in to enable automatic summaries for their account — turning repeated use into a real preference signal rather than an assumed one.",
-      },
-      {
-        number: "08",
-        title: "Design Decisions",
-        body: "Inbox list: users are opted out by default. An onboarding moment introduces the feature to new users through a before/after animation showing what the inbox looks like with summaries — the animation is the value proposition, not a paragraph of copy. Message read: the automatic TLDR card is replaced with a Summarize button below the subject line. One tap, summary appears. The spinning star icon signals AI without over-explaining it. Two taps triggers an opt-in prompt for users who clearly want the automatic experience. Quick Taps stay on — Check in, View bill, Manage order, Add to calendar. They work.",
-      },
-      {
-        number: "09",
         title: "The Solution",
         body: "Four surfaces, two platforms. Mobile inbox list: an opt-out toggle in settings, an onboarding bottom sheet for new users. Mobile message read: a Summarize button that loads the TLDR card on demand, with a two-tap opt-in path for users who want it automatic. Web inbox list: standard subject lines and snippets restored as default, contextual Quick Tap actions preserved inline. Web message read: same on-demand pattern as mobile. As part of this work, the AI model is decoupled from actionable next steps so each can be managed independently going forward.",
       },
       {
-        number: "10",
-        title: "Impact",
-        body: "7.8 to 9.8% increase in receipts and packages views — an early signal that users who opt into AI features engage with them more meaningfully than users who had them by default. Full experiment results are still running. The reduction in inference volume from moving to on-demand also frees up budget to run better models for the features that stay always-on.",
-      },
-      {
-        number: "11",
+        number: "07",
         title: "Reflection",
         body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models — a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
       },
