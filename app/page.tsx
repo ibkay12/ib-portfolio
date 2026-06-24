@@ -92,8 +92,6 @@ export default function Home() {
         </div>
       </nav>
 
-      <Ticker />
-
       {/* Hero */}
       <section style={{ maxWidth: 860, margin: "0 auto", padding: "5rem 2rem 4rem" }}>
         <p style={{

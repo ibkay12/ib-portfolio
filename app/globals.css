@@ -1,8 +1,8 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap');
+@import "tailwindcss";
 
 :root {
-  --bg: #F7F5F0;
+  --bg: #ffffff;
   --text: #141414;
   --accent: #5B4FD9;
   --muted: #8A8A8A;
