@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-// Case study data — swap these out with real content as you write
+// Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
   "search-by-sender": {
     title: "Search by Sender",
-    description: "A new search behavior that lets users find emails by who sent them — and the experiments that proved it out.",
+    description: "A new search behavior that lets users find emails by who sent them and the experiments that proved it out.",
     role: "Lead Product Designer",
     timeline: "2024",
     tags: ["Search", "Experiment", "Growth"],
@@ -18,7 +18,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "01",
         title: "Context",
-        body: "Search is the power move in Yahoo Mail. When users know what they're looking for, search is the fastest path — but sender-based search, the most common intent, had no dedicated experience. Users typed a name and got a wall of results with no way to orient.",
+        body: "Search is the power move in Yahoo Mail. When users know what they're looking for, search is the fastest path but sender-based search, the most common intent, had no dedicated experience. Users typed a name and got a wall of results with no way to orient.",
       },
       {
         number: "02",
@@ -33,17 +33,17 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "04",
         title: "Discovery",
-        body: "Query analysis showed sender was the #1 search intent by volume. Usability sessions revealed users failing searches repeatedly — they didn't know to use the 'from:' operator, and results weren't grouped by sender. We had a clear gap between intent and experience.",
+        body: "Query analysis showed sender was the #1 search intent by volume. Usability sessions revealed users failing searches repeatedly they didn't know to use the 'from:' operator, and results weren't grouped by sender. We had a clear gap between intent and experience.",
       },
       {
         number: "05",
         title: "Early Directions",
-        body: "Three approaches explored: (1) autocomplete chip that resolves sender identity inline, (2) a dedicated sender profile page as a separate surface, (3) a hybrid — chip in autocomplete that expands into a sender view. Each had different eng cost and discovery tradeoffs.",
+        body: "Three approaches explored: (1) autocomplete chip that resolves sender identity inline, (2) a dedicated sender profile page as a separate surface, (3) a hybrid chip in autocomplete that expands into a sender view. Each had different eng cost and discovery tradeoffs.",
       },
       {
         number: "07",
         title: "The Hypothesis",
-        body: "If we surface sender identity as a resolved chip in autocomplete, users will complete sender searches faster and engage more with results — because we're matching the mental model they already have (I'm looking for emails from this person, not emails containing this name).",
+        body: "If we surface sender identity as a resolved chip in autocomplete, users will complete sender searches faster and engage more with results because we're matching the mental model they already have (I'm looking for emails from this person, not emails containing this name).",
       },
       {
         number: "08",
@@ -58,7 +58,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "10",
         title: "Impact",
-        body: "+0.58% search success rate · +4.95% successful searches · +5.0% search ad clicks. The ad click lift was a surprise — scoped results created a higher-intent context for sponsored content.",
+        body: "+0.58% search success rate · +4.95% successful searches · +5.0% search ad clicks. The ad click lift was a surprise scoped results created a higher-intent context for sponsored content.",
       },
       {
         number: "11",
@@ -69,7 +69,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "menu-clarity": {
     title: "Menu Clarity / Orbit",
-    description: "Redesigning Yahoo Mail's navigation as part of a full product redesign — and proving it worked with data.",
+    description: "Redesigning Yahoo Mail's navigation as part of a full product redesign and proving it worked with data.",
     role: "Lead Product Designer",
     timeline: "2023",
     tags: ["Systems", "Navigation", "Experiment"],
@@ -81,7 +81,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "01",
         title: "Context",
-        body: "Orbit was Yahoo Mail's first full product redesign in years. Navigation is the spine — get it wrong and everything downstream suffers. The existing nav had accumulated years of additions without a coherent model.",
+        body: "Orbit was Yahoo Mail's first full product redesign in years. Navigation is the spine get it wrong and everything downstream suffers. The existing nav had accumulated years of additions without a coherent model.",
       },
       {
         number: "02",
@@ -91,7 +91,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "03",
         title: "My Role",
-        body: "I owned the navigation redesign within the Orbit system effort — from IA restructuring through to shipped components and the experiment that validated the changes.",
+        body: "I owned the navigation redesign within the Orbit system effort from IA restructuring through to shipped components and the experiment that validated the changes.",
       },
       {
         number: "04",
@@ -106,7 +106,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "06",
         title: "The Pivot",
-        body: "Tree testing killed our first preferred direction — the flat model that looked cleanest in Figma performed worst when users had real tasks. We went back to the IA and restructured around jobs-to-be-done rather than product architecture.",
+        body: "Tree testing killed our first preferred direction the flat model that looked cleanest in Figma performed worst when users had real tasks. We went back to the IA and restructured around jobs-to-be-done rather than product architecture.",
       },
       {
         number: "08",
@@ -126,7 +126,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "11",
         title: "Reflection",
-        body: "The tree test humbling was valuable. The direction that looked best in static mockups failed under real task conditions. That gap between visual clarity and navigational clarity taught me to test IA early — before the design gets too attached.",
+        body: "The tree test humbling was valuable. The direction that looked best in static mockups failed under real task conditions. That gap between visual clarity and navigational clarity taught me to test IA early before the design gets too attached.",
       },
     ],
   },
@@ -141,7 +141,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "01",
         title: "Context",
-        body: "Yahoo Mail has tens of millions of users. Even a small improvement in new user activation compounds significantly at scale. Onboarding is a growth lever — not just a UX nicety.",
+        body: "Yahoo Mail has tens of millions of users. Even a small improvement in new user activation compounds significantly at scale. Onboarding is a growth lever not just a UX nicety.",
       },
       {
         number: "02",
@@ -152,7 +152,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "ai-summaries-review": {
     title: "AI Summaries Review",
-    description: "Rethinking how Yahoo Mail surfaces AI features — moving from default-on to user-consented, and from automatic to on-demand.",
+    description: "Rethinking how Yahoo Mail surfaces AI features moving from default-on to user-consented, and from automatic to on-demand.",
     role: "Lead Product Designer",
     timeline: "2025",
     tags: ["AI", "Mail Intelligence", "Growth"],
@@ -166,12 +166,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "02",
         title: "The Problem",
-        body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps — none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse — a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
+        body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
       },
       {
         number: "03",
         title: "Discovery",
-        body: "The brief came with a cost mandate attached. AI inference at this scale was expensive, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction — people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
+        body: "The brief came with a cost mandate attached. AI inference at this scale was expensive, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
       },
       {
         number: "04",
@@ -184,17 +184,17 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "Where to put the Summarize button took real exploration. We tried below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation — but it competed visually with the Visit site button already living in the message header. Consolidating everything into the message header solved it: Summarize, contextual actions like Check in or View bill, and Visit site all sit in one row. One place to look for everything the email can do.",
+            body: "Where to put the Summarize button took real exploration. We tried below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation but it competed visually with the Visit site button already living in the message header. Consolidating everything into the message header solved it: Summarize, contextual actions like Check in or View bill, and Visit site all sit in one row. One place to look for everything the email can do.",
           },
           {
             type: "image",
             src: "/images/button-placement-explorations.png",
-            alt: "Button placement explorations — below subject line vs message header",
+            alt: "Button placement explorations below subject line vs message header",
             caption: "Three placements explored. Message header won.",
           },
           {
             type: "text",
-            body: "That header row introduced its own edge case. In the right pane preview — the compressed reading view when the inbox list and message are shown side by side — there isn't enough horizontal space to keep everything on one line. Rather than truncating or hiding buttons, the header reflows: contextual actions wrap to a second row, with Visit site sitting below. It looks intentional because the grouping logic stays intact. The buttons just stack instead of spreading.",
+            body: "That header row introduced its own edge case. In the right pane preview the compressed reading view when the inbox list and message are shown side by side there isn't enough horizontal space to keep everything on one line. Rather than truncating or hiding buttons, the header reflows: contextual actions wrap to a second row, with Visit site sitting below. It looks intentional because the grouping logic stays intact. The buttons just stack instead of spreading.",
           },
           {
             type: "image",
@@ -204,16 +204,16 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           },
           {
             type: "text",
-            body: "The onboarding moment needed to earn the opt-in, not just ask for it. A headline and a button isn't enough — users had just had AI summaries turned off, and \"Turn on message summaries?\" means nothing without showing what it actually does. So the onboarding card animates through a real email: subject line first, then a shimmer transition into the summary text. On mobile it's a bottom sheet. On web it's a full-width banner at the top of the inbox.",
+            body: "The onboarding moment needed to earn the opt-in, not just ask for it. A headline and a button isn't enough users had just had AI summaries turned off, and \"Turn on message summaries?\" means nothing without showing what it actually does. So the onboarding card animates through a real email: subject line first, then a shimmer transition into the summary text. On mobile it's a bottom sheet. On web it's a full-width banner at the top of the inbox.",
           },
           {
             type: "video",
             src: "/videos/onboarding-animation.mp4",
-            caption: "The onboarding animation — shimmer transition from subject line to summary.",
+            caption: "The onboarding animation shimmer transition from subject line to summary.",
           },
           {
             type: "text",
-            body: "One note on process: I prototyped the onboarding animation using Claude Code in a Next.js file before engineering had started building. That let us see it move, test whether it communicated the right thing, and iterate on the motion — all before it became an engineering problem.",
+            body: "One note on process: I prototyped the onboarding animation using Claude Code in a Next.js file before engineering had started building. That let us see it move, test whether it communicated the right thing, and iterate on the motion all before it became an engineering problem.",
           },
           {
             type: "image",
@@ -226,12 +226,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       {
         number: "06",
         title: "The Solution",
-        body: "Web message read: a Summarize button with a purple sparkle icon sits in the message header alongside Quick Tap actions and the sender's primary CTA. Everything AI-powered lives in one row. Mobile message read: same pattern — Summarize in the message header, loads the TLDR card on demand, with a two-tap opt-in for users who want automatic summaries. Web and mobile inbox list: standard subject lines and snippets restored as default, an opt-out toggle in settings, and an onboarding bottom sheet for new users. Quick Tap actions — Check in, View bill, Manage order, Add to calendar — stay on across all surfaces.",
+        body: "Web message read: a Summarize button with a purple sparkle icon sits in the message header alongside Quick Tap actions and the sender's primary CTA. Everything AI-powered lives in one row. Mobile message read: same pattern Summarize in the message header, loads the TLDR card on demand, with a two-tap opt-in for users who want automatic summaries. Web and mobile inbox list: standard subject lines and snippets restored as default, an opt-out toggle in settings, and an onboarding bottom sheet for new users. Quick Tap actions Check in, View bill, Manage order, Add to calendar stay on across all surfaces.",
       },
       {
         number: "07",
         title: "Reflection",
-        body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models — a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
+        body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
       },
     ],
   },
