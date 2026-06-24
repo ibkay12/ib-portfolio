@@ -157,6 +157,15 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     timeline: "2025",
     tags: ["AI", "Mail Intelligence", "Growth"],
     stats: [],
+    summary: {
+      description: "Yahoo Mail had AI summaries on by default across three surfaces — inbox list, message read, and catch-up — for 48 million daily users. I led the end-to-end design to move from a default-on model to user-consented AI: opt-out for inbox list, on-demand for message read. The work spanned web and mobile, included an onboarding animation I prototyped using Claude Code, and is currently in experiment.",
+      meta: [
+        { label: "Platform", value: "Web, iOS, Android, Mobile Web" },
+        { label: "Role", value: "Product Designer" },
+        { label: "Year", value: "2026" },
+        { label: "Status", value: "In experiment" },
+      ],
+    },
     sections: [
       {
         title: "Context",
@@ -325,6 +334,7 @@ type ContentBlock =
   | { type: "subheading"; text: string };
 type Section = { number?: string; title: string; body?: string; content?: ContentBlock[] };
 type Stat = { label: string; value: string };
+type Summary = { description: string; meta: { label: string; value: string }[] };
 type CaseStudy = {
   title: string;
   description: string;
@@ -332,6 +342,7 @@ type CaseStudy = {
   timeline: string;
   tags: string[];
   stats: Stat[];
+  summary?: Summary;
   sections: Section[];
 };
 
@@ -386,45 +397,61 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {cs.title}
         </h1>
 
-        <p style={{
-          fontSize: "1.1rem",
-          color: "var(--muted)",
-          lineHeight: 1.6,
-          maxWidth: 540,
-          fontWeight: 300,
-          marginBottom: "2.5rem",
-        }}>
-          {cs.description}
-        </p>
-
-        {/* Meta row */}
-        <div style={{
-          display: "flex",
-          gap: "3rem",
-          borderTop: "1px solid var(--border)",
-          borderBottom: "1px solid var(--border)",
-          padding: "1.25rem 0",
-          flexWrap: "wrap",
-        }}>
-          <div>
-            <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Role</p>
-            <p style={{ fontSize: 14 }}>{cs.role}</p>
-          </div>
-          <div>
-            <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Year</p>
-            <p style={{ fontSize: 14 }}>{cs.timeline}</p>
-          </div>
-          <div>
-            <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Company</p>
-            <p style={{ fontSize: 14 }}>Yahoo Mail</p>
-          </div>
-          {cs.stats.map(s => (
-            <div key={s.label}>
-              <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{s.label}</p>
-              <p style={{ fontSize: 14, color: "var(--accent)", fontWeight: 500 }}>{s.value}</p>
+        {cs.summary ? (
+          <>
+            <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.7, marginBottom: "2.5rem", fontWeight: 300 }}>
+              {cs.summary.description}
+            </p>
+            <div style={{
+              display: "flex",
+              gap: "3rem",
+              borderTop: "1px solid var(--border)",
+              borderBottom: "1px solid var(--border)",
+              padding: "1.25rem 0",
+              flexWrap: "wrap",
+            }}>
+              {cs.summary.meta.map(m => (
+                <div key={m.label}>
+                  <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{m.label}</p>
+                  <p style={{ fontSize: 14 }}>{m.value}</p>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
+          </>
+        ) : (
+          <>
+            <p style={{ fontSize: "1.1rem", color: "var(--muted)", lineHeight: 1.6, maxWidth: 540, fontWeight: 300, marginBottom: "2.5rem" }}>
+              {cs.description}
+            </p>
+            <div style={{
+              display: "flex",
+              gap: "3rem",
+              borderTop: "1px solid var(--border)",
+              borderBottom: "1px solid var(--border)",
+              padding: "1.25rem 0",
+              flexWrap: "wrap",
+            }}>
+              <div>
+                <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Role</p>
+                <p style={{ fontSize: 14 }}>{cs.role}</p>
+              </div>
+              <div>
+                <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Year</p>
+                <p style={{ fontSize: 14 }}>{cs.timeline}</p>
+              </div>
+              <div>
+                <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Company</p>
+                <p style={{ fontSize: 14 }}>Yahoo Mail</p>
+              </div>
+              {cs.stats.map(s => (
+                <div key={s.label}>
+                  <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{s.label}</p>
+                  <p style={{ fontSize: 14, color: "var(--accent)", fontWeight: 500 }}>{s.value}</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </header>
 
       {/* Case study body */}
