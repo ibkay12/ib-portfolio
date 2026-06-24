@@ -455,8 +455,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {/* Hero image */}
       {cs.heroImage && (
-        <div style={{ width: "100vw", position: "relative", left: "50%", transform: "translateX(-50%)", marginBottom: "3rem" }}>
-          <img src={cs.heroImage.src} alt={cs.heroImage.alt} style={{ width: "100%", display: "block", background: "var(--border)" }} />
+        <div style={{ maxWidth: 860, margin: "0 auto", padding: "0 2rem", marginBottom: "3rem" }}>
+          <img src={cs.heroImage.src} alt={cs.heroImage.alt} style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
         </div>
       )}
 
