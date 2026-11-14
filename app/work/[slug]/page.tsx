@@ -616,10 +616,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "image-row") return (
                   <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
-                    <div style={{ display: "grid", gridTemplateColumns: block.stack ? "minmax(0, 1fr)" : `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" || block.stack ? "1.5rem" : "0.75rem" }}>
+                    <div className={block.stack ? "media-frame media-group" : undefined} style={{ display: "grid", gridTemplateColumns: block.stack ? "minmax(0, 1fr)" : `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" || block.stack ? "1.5rem" : "0.75rem" }}>
                       {block.images.map((img, k) => (
                         <div key={k}>
-                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} crop={img.crop} kind="image" style={{ borderRadius: 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
+                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} crop={img.crop} bare={block.stack} kind="image" style={{ borderRadius: 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
                           {img.label && (
                             <p style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.4rem", textAlign: "center" }}>{img.label}</p>
                           )}

@@ -9,13 +9,15 @@ export type Crop = { x: number; y: number; w: number; h: number; imageRatio: num
 type MediaFrameProps = {
   src: string;
   crop?: Crop;
+  /** Skip the white panel, e.g. when several crops share one panel. */
+  bare?: boolean;
   alt: string;
   placeholder?: boolean;
   kind?: "image" | "video";
   style?: CSSProperties;
 };
 
-export function MediaFrame({ src, alt, placeholder, kind = "image", style, crop }: MediaFrameProps) {
+export function MediaFrame({ src, alt, placeholder, kind = "image", style, crop, bare }: MediaFrameProps) {
   if (placeholder) {
     return (
       <div
@@ -53,7 +55,7 @@ export function MediaFrame({ src, alt, placeholder, kind = "image", style, crop 
     );
   }
 
-  return <ExpandableImage src={src} alt={alt} style={style} crop={crop} />;
+  return <ExpandableImage src={src} alt={alt} style={style} crop={crop} bare={bare} />;
 }
 
 /**
@@ -61,7 +63,7 @@ export function MediaFrame({ src, alt, placeholder, kind = "image", style, crop 
  * Uses the native <dialog> element: it traps focus, closes on Esc, and makes
  * the rest of the page inert. Focus goes back to the image when it closes.
  */
-function ExpandableImage({ src, alt, style, crop }: { src: string; alt: string; style?: CSSProperties; crop?: Crop }) {
+function ExpandableImage({ src, alt, style, crop, bare }: { src: string; alt: string; style?: CSSProperties; crop?: Crop; bare?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -108,7 +110,7 @@ function ExpandableImage({ src, alt, style, crop }: { src: string; alt: string; 
         {crop ? (
           // Zoomed-in view: a window onto part of the image, framed like the
           // full-size mockups (white panel, ~3% padding, soft shadow on the screen).
-          <span className="media-frame" style={{ borderRadius: style?.borderRadius ?? 12 }}>
+          <span className={bare ? undefined : "media-frame"} style={{ display: "block", borderRadius: style?.borderRadius ?? 12 }}>
           <span
             className="media-frame-screen"
             style={{ aspectRatio: `${crop.w * crop.imageRatio} / ${crop.h}` }}

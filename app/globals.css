@@ -245,6 +245,12 @@ button:focus-visible {
   display: block;
   background: #fff;
   padding: 3.3% 3.3%;
+  border-radius: 12px;
+}
+
+/* Several screenshots sharing one white panel. */
+.media-group {
+  padding: 2rem 3.3%;
 }
 
 .media-frame-screen {
@@ -252,5 +258,5 @@ button:focus-visible {
   position: relative;
   overflow: hidden;
   border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 28px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 6px 20px rgba(0, 0, 0, 0.045);
 }
