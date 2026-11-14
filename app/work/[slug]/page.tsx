@@ -167,6 +167,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       { id: "why-this-needed-to-change", label: "The Problem" },
       { id: "making-the-opt-in-work", label: "Design Decisions" },
       { id: "same-idea-every-surface", label: "The Solution" },
+      { id: "results", label: "Results" },
       { id: "the-detail-i-keep-coming-back-to", label: "Reflection" },
     ],
     heroImage: {
@@ -300,6 +301,18 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             alt: "Mobile message read with Summarize button",
             caption: "Mobile message read: on-demand, same pattern as web.",
             placeholder: true,
+          },
+        ],
+      },
+      {
+        // DRAFT: only the 84% / no-drop figures come from the resume. Check the
+        // rest against the real readout before publishing.
+        title: "84% Fewer Summaries, Same Engagement",
+        id: "results",
+        content: [
+          {
+            type: "text",
+            body: "We shipped the change across web, iOS and Android. Summary volume dropped by 84%, and engagement didn't drop with it. That gap is the result: most automatic summaries weren't doing work people valued, but every one of them still cost inference to generate. The summaries that remain are ones people chose to see, which is the kind of AI that builds trust instead of spending it.",
           },
         ],
       },
