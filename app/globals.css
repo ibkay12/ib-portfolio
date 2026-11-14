@@ -107,7 +107,7 @@ button:focus-visible {
 
   .cs-grid {
     --cs-nav: 200px;
-    --cs-gap: clamp(2rem, 7vw, 100px);
+    --cs-gap: clamp(2rem, 4vw, 56px); /* tighter than Natalie's 100px, per IB */
     display: grid;
     grid-template-columns: var(--cs-nav) minmax(0, 1fr);
     column-gap: var(--cs-gap);
