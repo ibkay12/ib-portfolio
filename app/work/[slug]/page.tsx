@@ -192,19 +192,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: [
-              { text: "Yahoo Mail had AI summaries " },
-              { text: "on by default", highlight: "#BDE3E3" },
-              { text: " across the inbox list, message read, and contextual actions, and none of the " },
-              { text: "48 million daily users", highlight: "#F6C9D9" },
-              { text: " who saw them asked for it. They were " },
-              { text: "inaccurate", highlight: "#BDE3E3" },
-              { text: " often enough that a school principal contacted Customer Care over a misleading summary, and running that inference for every user on every email was " },
-              { text: "expensive to match", highlight: "#F6C9D9" },
-              { text: ". The fix wasn't removing the feature though. Earlier data showed summaries drove a 14.56% lift in message open rates, so the value was real. What needed to change was " },
-              { text: "consent", highlight: "#BDE3E3" },
-              { text: ": cost and user trust were pointing at the same answer independently." },
-            ],
+            body: "Yahoo Mail had AI summaries on by default across the inbox list, message read, and contextual actions, and none of the 48 million daily users who saw them asked for it. They were inaccurate often enough that a school principal contacted Customer Care over a misleading summary, and running that inference for every user on every email was expensive to match. The fix wasn't removing the feature though. Earlier data showed summaries drove a 14.56% lift in message open rates, so the value was real. What needed to change was consent: cost and user trust were pointing at the same answer independently.",
           },
           {
             type: "annotated-image",
