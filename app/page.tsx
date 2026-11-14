@@ -19,6 +19,20 @@ const WORK = [
     tags: ["AI", "Mail Intelligence", "Growth"],
     year: "2025",
   },
+  {
+    slug: "search-by-sender",
+    title: "Search by Sender",
+    description: "A new search behavior that lets users find emails by who sent them and the experiments that proved it out.",
+    tags: ["Search", "Experiment", "Growth"],
+    year: "2024",
+  },
+  {
+    slug: "menu-clarity",
+    title: "Menu Clarity / Orbit",
+    description: "Redesigning Yahoo Mail's navigation as part of a full product redesign and proving it worked with data.",
+    tags: ["Systems", "Navigation", "Experiment"],
+    year: "2023",
+  },
 ];
 
 function Ticker() {
@@ -78,7 +92,7 @@ export default function Home() {
           color: "var(--muted)",
           marginBottom: "1.5rem",
         }}>
-          Product Designer II · Yahoo Mail · Seattle
+          Product Designer II · Yahoo Mail · Washington, DC area
         </p>
         <h1 className="font-display" style={{
           fontSize: "clamp(4rem, 12vw, 9rem)",

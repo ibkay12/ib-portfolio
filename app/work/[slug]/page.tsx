@@ -135,6 +135,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
   "new-user-onboarding": {
+    // Hidden until the case study is finished. Delete this line to publish it.
+    draft: true,
     title: "New User Onboarding",
     description: "Designing a first-run experience for Yahoo Mail that increases activation and long-term retention.",
     role: "Lead Product Designer",
@@ -350,6 +352,8 @@ type Section = { number?: string; title: string; id?: string; body?: string; con
 type Stat = { label: string; value: string };
 type Summary = { description: string; meta: { label: string; value: string }[] };
 type CaseStudy = {
+  /** Draft case studies 404 and aren't built, so unfinished work stays private. */
+  draft?: boolean;
   title: string;
   description: string;
   role: string;
@@ -372,7 +376,7 @@ type CaseStudy = {
 export default async function CaseStudyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const cs = CASE_STUDIES[slug];
-  if (!cs) notFound();
+  if (!cs || cs.draft) notFound();
 
   return (
     <div style={{ background: "var(--bg)", minHeight: "100vh", position: "relative" }}>
@@ -638,10 +642,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 }
 
 export function generateStaticParams() {
-  return [
-    { slug: "new-user-onboarding" },
-    { slug: "search-by-sender" },
-    { slug: "menu-clarity" },
-    { slug: "ai-summaries-review" },
-  ];
+  return Object.entries(CASE_STUDIES)
+    .filter(([, cs]) => !cs.draft)
+    .map(([slug]) => ({ slug }));
 }
