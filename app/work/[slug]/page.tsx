@@ -252,13 +252,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             caption: "Web onboarding banner. Value demonstrated, not described.",
           },
           {
-            type: "image",
-            src: "/images/ai-summaries/onboarding-mobile.png",
-            alt: "Mobile onboarding bottom sheet",
-            caption: "Mobile bottom sheet. Same idea, adapted to the surface.",
-            placeholder: true,
-          },
-          {
             type: "video",
             src: "/videos/ai-summaries/onboarding-prototype.mp4",
             caption: "The prototype I built in Claude Code. Shimmer transition from subject line to summary.",
@@ -289,18 +282,20 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             placeholder: true,
           },
           {
-            type: "image",
-            src: "/images/ai-summaries/solution-mobile-inbox.png",
-            alt: "Mobile inbox list",
-            caption: "Mobile inbox: same opt-out model.",
-            placeholder: true,
-          },
-          {
-            type: "image",
-            src: "/images/ai-summaries/solution-mobile-message-read.png",
-            alt: "Mobile message read with Summarize button",
-            caption: "Mobile message read: on-demand, same pattern as web.",
-            placeholder: true,
+            type: "image-row",
+            images: [
+              {
+                src: "/images/ai-summaries/onboarding-mobile.png",
+                alt: "Mobile onboarding bottom sheet asking to turn on message summaries",
+                placeholder: true,
+              },
+              {
+                src: "/images/ai-summaries/solution-mobile-message-read.png",
+                alt: "Mobile message read with Summarize button",
+                placeholder: true,
+              },
+            ],
+            caption: "On mobile: the opt-in becomes a bottom sheet, and Summarize stays on demand.",
           },
         ],
       },
@@ -334,6 +329,11 @@ type ContentBlock =
   | { type: "text"; body: string | { text: string; highlight?: string }[] }
   | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean }
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
+  | {
+      type: "image-row";
+      images: { src: string; alt: string; placeholder?: boolean }[];
+      caption?: string;
+    }
   | { type: "subheading"; text: string; id?: string }
   | {
       type: "compare";
@@ -585,6 +585,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 if (block.type === "image") return (
                   <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
                     <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} kind="image" style={{ borderRadius: 12 }} />
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+                if (block.type === "image-row") return (
+                  <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: `repeat(${block.images.length}, minmax(0, 300px))`, justifyContent: "center", gap: "1.5rem" }}>
+                      {block.images.map((img, k) => (
+                        <MediaFrame key={k} src={img.src} alt={img.alt} placeholder={img.placeholder} kind="image" style={{ borderRadius: 12, ...(img.placeholder ? { aspectRatio: "9 / 19.5" } : {}) }} />
+                      ))}
+                    </div>
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
