@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { WorkCard } from "./components/WorkCard";
+import { FooterLinks } from "./components/FooterLinks";
 
 const TICKER_ITEMS = [
   { label: "Folder open rate", stat: "+5.83%" },
@@ -153,11 +154,7 @@ export default function Home() {
         color: "var(--muted)",
       }}>
         <span>IB Sobayo · Product Designer II · {new Date().getFullYear()}</span>
-        <div style={{ display: "flex", gap: "1.5rem" }}>
-          {["LinkedIn", "Email", "Resume"].map(link => (
-            <a key={link} href="#" style={{ color: "var(--muted)", textDecoration: "none" }}>{link}</a>
-          ))}
-        </div>
+        <FooterLinks />
       </footer>
     </div>
   );

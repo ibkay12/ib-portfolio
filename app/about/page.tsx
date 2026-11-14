@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { FooterLinks } from "../components/FooterLinks";
 
 export const metadata: Metadata = {
   title: "About · IB Sobayo",
@@ -67,10 +68,16 @@ export default function About() {
         borderTop: "1px solid var(--border)",
         margin: "0 auto",
         padding: "4rem var(--page-pad)",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "1rem",
         fontSize: 13,
         color: "var(--muted)",
       }}>
         <span>IB Sobayo · Product Designer II · {new Date().getFullYear()}</span>
+        <FooterLinks />
       </footer>
     </div>
   );
