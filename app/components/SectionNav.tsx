@@ -10,7 +10,7 @@ type NavItem = { id: string; label: string };
 // gray hero container (#hero-container). While it does, the sidebar stays
 // hidden instead of floating over the title, it only appears once the user
 // has scrolled past that top area.
-const SIDEBAR_TOP_PX = 128;
+const SIDEBAR_TOP_PX = 120;
 
 export function SectionNav({ items }: { items: NavItem[] }) {
   const [activeId, setActiveId] = useState(items[0]?.id);
@@ -74,15 +74,15 @@ export function SectionNav({ items }: { items: NavItem[] }) {
         style={{
           fontSize: 14,
           letterSpacing: "0.02em",
-          color: "var(--muted)",
+          color: "#6e6e6e", // 4.9:1 on the off-white background
           textDecoration: "none",
           display: "block",
-          marginBottom: "1.5rem",
+          marginBottom: 24,
         }}
       >
         Back
       </Link>
-      <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+      <ul style={{ listStyle: "none", display: "flex", flexDirection: "column", gap: 8 }}>
         {items.map((item) => {
           const isActive = activeId === item.id;
           return (
@@ -93,8 +93,11 @@ export function SectionNav({ items }: { items: NavItem[] }) {
                 style={{
                   fontSize: 14,
                   letterSpacing: "0.02em",
-                  color: "var(--text)",
-                  fontWeight: isActive ? 700 : 400,
+                  // Natalie's menu fades inactive items. Her 32% gray fails contrast,
+                  // so inactive uses #6e6e6e (4.9:1) and the active item goes dark
+                  // and medium weight, so it's not marked by color alone.
+                  color: isActive ? "var(--text)" : "#6e6e6e",
+                  fontWeight: isActive ? 500 : 400,
                   textDecoration: "none",
                   display: "block",
                 }}

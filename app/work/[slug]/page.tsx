@@ -382,7 +382,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <div style={{ background: "var(--bg)", minHeight: "100vh", position: "relative" }}>
       <div style={{ position: "relative", zIndex: 1 }}>
         {/* Nav */}
-        <nav style={{
+        <nav className={cs.navSections ? "cs-edge" : undefined} style={{
           margin: "0 auto",
           padding: "1.5rem var(--page-pad)",
           display: "flex",
@@ -400,12 +400,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
         </nav>
 
-        <div className={cs.navSections ? "cs-grid" : undefined} style={cs.navSections ? {
-          margin: "0 auto",
-          padding: "0 var(--page-pad)",
-        } : undefined}>
+        <div className={cs.navSections ? "cs-grid" : undefined}>
           {cs.navSections && (
-            <aside className="section-nav-wrapper" style={{ position: "sticky", top: "8rem", alignSelf: "start", zIndex: 3 }}>
+            <aside className="section-nav-wrapper" style={{ position: "sticky", top: 120, alignSelf: "start", zIndex: 3 }}>
               <SectionNav items={cs.navSections} />
             </aside>
           )}
@@ -430,6 +427,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 width: "100vw",
                 transform: "translateX(-50%)",
                 background: "#6b6b6b",
+                borderRadius: "0 0 46px 46px",
                 zIndex: 0,
               }}
             />
@@ -585,7 +583,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "image") return (
                   <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
-                    <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} kind="image" style={{ borderRadius: 4 }} />
+                    <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} kind="image" style={{ borderRadius: 12 }} />
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
@@ -593,7 +591,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "video") return (
                   <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
-                    <MediaFrame src={block.src} alt={block.caption ?? "Prototype video"} placeholder={block.placeholder} kind="video" style={{ borderRadius: 4 }} />
+                    <MediaFrame src={block.src} alt={block.caption ?? "Prototype video"} placeholder={block.placeholder} kind="video" style={{ borderRadius: 12 }} />
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
@@ -623,7 +621,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </div>
 
       {/* Footer */}
-      <footer style={{
+      <footer className={cs.navSections ? "cs-edge" : undefined} style={{
         borderTop: "1px solid var(--border)",
         
         margin: "0 auto",

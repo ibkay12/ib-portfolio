@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #ffffff;
+  --bg: #fafafa; /* soft off-white, after Natalie Almosa's case study */
   --text: #141414;
   --accent: #5B4FD9;
   --muted: #141414;
@@ -79,6 +79,9 @@ body {
   font-style: italic;
 }
 
+/* Case study layout, modelled on Natalie Almosa's Notion Mail case study:
+   at 1440px wide that's a 170px outer margin, 200px menu, 100px gap and
+   an 800px text column. */
 .section-nav-wrapper {
   display: none;
   width: 200px;
@@ -86,6 +89,15 @@ body {
 
 .cs-grid {
   display: block;
+  padding: 0 var(--page-pad);
+}
+
+/* Keyboard focus for links and buttons: 2px+ ring, >= 3:1 on the background. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 @media (min-width: 900px) {
@@ -94,13 +106,24 @@ body {
   }
 
   .cs-grid {
+    --cs-nav: 200px;
+    --cs-gap: clamp(2rem, 7vw, 100px);
     display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 3rem;
+    grid-template-columns: var(--cs-nav) minmax(0, 1fr);
+    column-gap: var(--cs-gap);
+    max-width: calc(1100px + 4rem);
+    margin: 0 auto;
+    padding: 0 2rem;
   }
 
   .grid-breakout {
-    margin-left: calc(0px - 200px - 3rem - 16px);
-    width: calc(100% + 200px + 3rem + 32px);
+    margin-left: calc(0px - var(--cs-nav) - var(--cs-gap));
+    width: calc(100% + var(--cs-nav) + var(--cs-gap));
+  }
+
+  /* Top bar and footer line up with the menu and text column. */
+  .cs-edge {
+    padding-left: max(2rem, calc((100vw - 1100px) / 2)) !important;
+    padding-right: max(2rem, calc((100vw - 1100px) / 2)) !important;
   }
 }

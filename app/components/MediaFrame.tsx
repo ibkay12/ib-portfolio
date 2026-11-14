@@ -20,7 +20,7 @@ export function MediaFrame({ src, alt, placeholder, kind = "image", style }: Med
           alignItems: "center",
           justifyContent: "center",
           border: "1px dashed var(--border)",
-          borderRadius: 4,
+          borderRadius: 12,
           background: "var(--bg)",
           color: "var(--muted)",
           fontSize: 12.5,

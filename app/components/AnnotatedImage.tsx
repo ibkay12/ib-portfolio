@@ -20,7 +20,7 @@ export function AnnotatedImage({
 }) {
   return (
     <figure style={{ marginTop: "1.25rem", marginBottom: 0 }}>
-      <div style={{ position: "relative", borderRadius: 4, overflow: "hidden" }}>
+      <div style={{ position: "relative", borderRadius: 12, overflow: "hidden" }}>
         <MediaFrame src={src} alt={alt} placeholder={placeholder} kind="image" />
         {annotations.map((a, i) => (
           <AnnotationMarker key={i} index={i + 1} x={a.x} y={a.y} label={a.label} />
