@@ -43,12 +43,12 @@ export default function Home() {
       <nav style={{
         
         margin: "0 auto",
-        padding: "1.5rem 4rem",
+        padding: "1.5rem var(--page-pad)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
       }}>
-        <span style={{ fontSize: 15, fontWeight: 500, letterSpacing: "0.03em" }}>
+        <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.03em" }}>
           IB Sobayo
         </span>
         <div style={{ display: "flex", gap: "2rem" }}>
@@ -70,7 +70,7 @@ export default function Home() {
       </nav>
 
       {/* Hero */}
-      <section style={{  margin: "0 auto", padding: "5rem 4rem 4rem" }}>
+      <section style={{  margin: "0 auto", padding: "5rem var(--page-pad) 4rem" }}>
         <p style={{
           fontSize: 13,
           letterSpacing: "0.1em",
@@ -94,7 +94,7 @@ export default function Home() {
           lineHeight: 1.6,
           maxWidth: 540,
           color: "var(--muted)",
-          fontWeight: 300,
+          fontWeight: 400,
         }}>
           I design for email products used by millions — bridging the gap between technology,
           behaviour, and the things people actually need from their inbox.
@@ -118,7 +118,7 @@ export default function Home() {
       </section>
 
       {/* Work */}
-      <section id="work" style={{  margin: "0 auto", padding: "4rem 4rem 6rem" }}>
+      <section id="work" style={{  margin: "0 auto", padding: "4rem var(--page-pad) 20rem" }}>
         <div style={{ borderTop: "1px solid var(--border)", paddingTop: "2rem" }}>
           {WORK.map((project, i) => (
             <WorkCard key={project.slug} project={project} index={i} />
@@ -131,7 +131,7 @@ export default function Home() {
         borderTop: "1px solid var(--border)",
         
         margin: "0 auto",
-        padding: "4rem",
+        padding: "4rem var(--page-pad)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",

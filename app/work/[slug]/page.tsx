@@ -1,5 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MediaFrame } from "../../components/MediaFrame";
+import { BeforeAfterSlider } from "../../components/BeforeAfterSlider";
+import { AnnotatedImage } from "../../components/AnnotatedImage";
+import { SectionNav } from "../../components/SectionNav";
 
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
@@ -152,177 +156,170 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
   },
   "ai-summaries-review": {
     title: "AI Summaries Review",
-    description: "Rethinking how Yahoo Mail surfaces AI features moving from default-on to user-consented, and from automatic to on-demand.",
+    description: "",
     role: "Lead Product Designer",
     timeline: "2025",
     tags: ["AI", "Mail Intelligence", "Growth"],
     stats: [],
+    navSections: [
+      { id: "why-this-needed-to-change", label: "The Problem" },
+      { id: "making-the-opt-in-work", label: "Design Decisions" },
+      { id: "same-idea-every-surface", label: "The Solution" },
+      { id: "the-detail-i-keep-coming-back-to", label: "Reflection" },
+    ],
     heroImage: {
       src: "/images/ai-summaries/hero.png",
-      alt: "Yahoo Mail AI Summaries Review",
+      alt: "Yahoo Mail onboarding banner: 'Turn on message summaries?' with a live preview of summarized emails",
     },
-    summary: {
-      description: "Yahoo Mail had AI summaries on by default across three surfaces — inbox list, message read, and catch-up — for 48 million daily users. I led the end-to-end design to move from a default-on model to user-consented AI: opt-out for inbox list, on-demand for message read. The work spanned web and mobile, included an onboarding animation I prototyped using Claude Code, and is currently in experiment.",
-      meta: [
-        { label: "Platform", value: "Web, iOS, Android" },
-        { label: "Role", value: "Product Designer" },
-        { label: "Year", value: "2026" },
-      ],
+    heroMedia: {
+      before: {
+        src: "/images/ai-summaries/context.png",
+        alt: "Before: AI summaries on by default across the inbox and message read",
+      },
+      after: {
+        src: "/images/ai-summaries/solution-web-message-read.png",
+        alt: "After: standard subject lines restored, summaries available on demand",
+        placeholder: true,
+      },
+      caption: "Drag to compare: AI on by default (before) vs. user-consented AI (after).",
     },
     sections: [
       {
-        title: "Context",
+        title: "",
+        id: "why-this-needed-to-change",
         content: [
           {
             type: "text",
-            body: "Yahoo Mail serves about 48 million daily active users across desktop, iOS, Android, and mobile web. The AI Summaries Review looked at three surfaces where AI had been built into the product: summaries replacing subject lines and snippets in the inbox list, automatic TLDR cards and actionable next steps when opening a message, and contextual actions for high-signal emails like packages, orders, travel, and bills. All three ran on a shared model — a fine-tuned Qwen3 1.7B — which meant cost and quality were impossible to separate.",
+            body: [
+              { text: "Yahoo Mail had AI summaries " },
+              { text: "on by default", highlight: "#BDE3E3" },
+              { text: " across the inbox list, message read, and contextual actions, and none of the " },
+              { text: "48 million daily users", highlight: "#F6C9D9" },
+              { text: " who saw them asked for it. They were " },
+              { text: "inaccurate", highlight: "#BDE3E3" },
+              { text: " often enough that a school principal contacted Customer Care over a misleading summary, and running that inference for every user on every email was " },
+              { text: "expensive to match", highlight: "#F6C9D9" },
+              { text: ". The fix wasn't removing the feature though. Earlier data showed summaries drove a 14.56% lift in message open rates, so the value was real. What needed to change was " },
+              { text: "consent", highlight: "#BDE3E3" },
+              { text: ": cost and user trust were pointing at the same answer independently." },
+            ],
           },
           {
-            type: "image",
-            src: "/images/ai-summaries/inbox-list-web.png",
-            alt: "Yahoo Mail web inbox list with AI summaries active",
-            caption: "Web inbox list with AI summaries on — the before state.",
+            type: "annotated-image",
+            src: "/images/ai-summaries/context.png",
+            alt: "Yahoo Mail message read pane with an automatic AI summary card",
+            caption: "The automatic TLDR card, shown to every user before any opt-in.",
+            annotations: [
+              {
+                x: 84,
+                y: 30,
+                label: "Automatic AI summary: generated and shown by default, with no request from the user.",
+              },
+              {
+                x: 84,
+                y: 41,
+                label: "“Generated by Yahoo Scout. Mistakes are possible.” It's the only disclosure that this was AI, and an admission of the accuracy problem.",
+              },
+            ],
           },
         ],
       },
       {
-        title: "The Problem",
+        title: "Making the Opt-In Actually Work",
+        id: "making-the-opt-in-work",
         content: [
           {
             type: "text",
-            body: "Every feature was on by default. Users were getting AI summaries in their inbox, automatic TLDRs when they opened a message, AI-generated next steps — none of it asked for. This landed in a moment of real AI fatigue. AI is everywhere right now, and users are increasingly skeptical of it. Having it show up uninvited in their inbox, replacing the actual email content they were used to seeing, didn't help. The inaccuracies made things worse — a school principal contacted Customer Care about a misleading summary, a user flagged a badly wrong summary on a sensitive email. But the skepticism ran deeper than the errors. On the business side, running AI inference at this scale for every user on every email by default was expensive. The cost and the user trust problem were pointing at the same thing: this shouldn't be on for everyone, all the time, without asking.",
-          },
-          {
-            type: "image",
-            src: "/images/ai-summaries/message-read-before.png",
-            alt: "Message read view with automatic TLDR card showing",
-            caption: "Automatic TLDR on message read — the default state before this project.",
-          },
-        ],
-      },
-      {
-        title: "Discovery",
-        content: [
-          {
-            type: "text",
-            body: "The brief came with a cost mandate attached. AI inference at this scale was expensive, and running it for every user on every email by default was hard to justify. But the user signal we already had pointed the same direction — people wanted a say in whether AI appeared in their inbox. Earlier experiment data showed AI summaries had driven a 14.56% increase in message open rates, so the feature had real value. The problem was never the AI itself. It was the imposition. Both problems had the same answer: make it something users choose.",
-          },
-        ],
-      },
-      {
-        title: "The Hypothesis",
-        content: [
-          {
-            type: "text",
-            body: "If we move inbox list summaries to opt-out and message read to on-demand, users who want AI will find it and use it more intentionally, and users who don't will stop encountering it by surprise. The bet was that consented engagement would be higher quality than passive exposure, and that reducing inference volume would free up cost without meaningfully reducing value. After a user taps Summarize twice, surface an opt-in to enable automatic summaries — turning repeated use into a real preference signal rather than an assumed one.",
-          },
-        ],
-      },
-      {
-        title: "Design Decisions",
-        content: [
-          {
-            type: "subheading",
-            text: "Finding the right home for Summarize",
-          },
-          {
-            type: "text",
-            body: "Where to put the Summarize button took real exploration. We tried below the subject line, in the action bar, and in the message header alongside the sender row. Below the subject line felt right in isolation — but it competed visually with the Visit site button already living in the message header. Consolidating everything into the message header solved it: Summarize, contextual actions like Check in or View bill, and Visit site all sit in one row. One place to look for everything the email can do.",
+            body: "The bet: move inbox list summaries to opt-out and message read to on-demand, matching how deliberately each surface gets used. Scanning a list happens before anything's been decided, so summaries there earn trust passively; message read is already a deliberate action, so it asks each time instead. The button itself landed in the message header after testing placements below the subject line and in the action bar, the one spot that didn't compete with the sender's own CTA.",
           },
           {
             type: "image",
             src: "/images/ai-summaries/button-placement-explorations.png",
-            alt: "Button placement explorations — below subject line vs message header",
+            alt: "Button placement explorations: below subject line vs message header",
             caption: "Three placements explored. Message header won.",
-          },
-          {
-            type: "subheading",
-            text: "Designing for the right pane",
+            placeholder: true,
           },
           {
             type: "text",
-            body: "That header row introduced its own edge case. In the right pane preview — the compressed reading view when the inbox list and message are shown side by side — there isn't enough horizontal space to keep everything on one line. Rather than truncating or hiding buttons, the header reflows: contextual actions wrap to a second row, with Visit site sitting below. It looks intentional because the grouping logic stays intact. The buttons just stack instead of spreading.",
+            body: "The header also had to hold up at the compressed right-pane width. Rather than truncate or hide, it reflows: actions wrap to a second row instead of losing the grouping.",
           },
           {
             type: "image",
             src: "/images/ai-summaries/right-pane-preview.png",
             alt: "Right pane preview showing wrapped message header at smaller width",
             caption: "Same buttons, different layout. Grouping stays intact.",
-          },
-          {
-            type: "subheading",
-            text: "Earning the opt-in",
+            placeholder: true,
           },
           {
             type: "text",
-            body: "The onboarding moment needed to earn the opt-in, not just ask for it. A headline and a button isn't enough — users had just had AI summaries turned off, and \"Turn on message summaries?\" means nothing without showing what it actually does. So the onboarding card animates through a real email: subject line first, then a shimmer transition into the summary text. On mobile it's a bottom sheet. On web it's a full-width banner at the top of the inbox.",
+            body: "Users had just had summaries turned off, so \"Turn on message summaries?\" needed to show, not tell. The onboarding card animates through a real email instead, subject line into a shimmer transition into the summary, prototyped in Claude Code before engineering started so we could test the motion early.",
           },
           {
             type: "image",
-            src: "/images/ai-summaries/onboarding-web.png",
-            alt: "Web onboarding banner with before/after animation",
-            caption: "Web onboarding banner — value demonstrated, not described.",
+            src: "/images/ai-summaries/hero.png",
+            alt: "Web onboarding banner: 'Turn on message summaries?' with a live preview of summarized emails",
+            caption: "Web onboarding banner. Value demonstrated, not described.",
           },
           {
             type: "image",
             src: "/images/ai-summaries/onboarding-mobile.png",
             alt: "Mobile onboarding bottom sheet",
-            caption: "Mobile bottom sheet — same idea, adapted to the surface.",
-          },
-          {
-            type: "subheading",
-            text: "Prototyping with Claude Code",
-          },
-          {
-            type: "text",
-            body: "I built the onboarding animation using Claude Code in a Next.js file before engineering had started building. That let us see it move, test whether it communicated the right thing, and iterate on the motion — all before it became an engineering problem.",
+            caption: "Mobile bottom sheet. Same idea, adapted to the surface.",
+            placeholder: true,
           },
           {
             type: "video",
             src: "/videos/ai-summaries/onboarding-prototype.mp4",
-            caption: "The prototype I built in Claude Code — shimmer transition from subject line to summary.",
+            caption: "The prototype I built in Claude Code. Shimmer transition from subject line to summary.",
+            placeholder: true,
           },
         ],
       },
       {
-        title: "The Solution",
+        title: "Same Idea, Every Surface",
+        id: "same-idea-every-surface",
         content: [
           {
             type: "text",
-            body: "Four surfaces, two platforms. Web and mobile inbox list: standard subject lines and snippets restored as default, with an onboarding entry point for new users. Web and mobile message read: a Summarize button in the message header loads the TLDR card on demand, sitting alongside contextual actions and the sender's primary CTA. After two taps, users are offered the option to enable automatic summaries going forward.",
+            body: "Four surfaces, two platforms. Inbox list: standard subject lines and snippets restored by default. Message read: a Summarize button in the header loads the TLDR on demand, alongside contextual actions and the sender's primary CTA. After two taps, users can opt into automatic summaries going forward.",
           },
           {
             type: "image",
             src: "/images/ai-summaries/solution-web-inbox.png",
-            alt: "Web inbox list — default state with summaries off",
-            caption: "Web inbox — summaries off by default, standard snippets restored.",
+            alt: "Web inbox list: default state with summaries off",
+            caption: "Web inbox: summaries off by default, standard snippets restored.",
+            placeholder: true,
           },
           {
             type: "image",
             src: "/images/ai-summaries/solution-web-message-read.png",
             alt: "Web message read with Summarize button in message header",
-            caption: "Web message read — Summarize lives in the message header.",
+            caption: "Web message read: Summarize lives in the message header.",
+            placeholder: true,
           },
           {
             type: "image",
             src: "/images/ai-summaries/solution-mobile-inbox.png",
             alt: "Mobile inbox list",
-            caption: "Mobile inbox — same opt-out model.",
+            caption: "Mobile inbox: same opt-out model.",
+            placeholder: true,
           },
           {
             type: "image",
             src: "/images/ai-summaries/solution-mobile-message-read.png",
             alt: "Mobile message read with Summarize button",
-            caption: "Mobile message read — on-demand, same pattern as web.",
+            caption: "Mobile message read: on-demand, same pattern as web.",
+            placeholder: true,
           },
         ],
       },
       {
-        title: "Reflection",
+        title: "The Detail I Keep Coming Back To",
+        id: "the-detail-i-keep-coming-back-to",
         content: [
           {
             type: "text",
-            body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The harder design work was recognizing that inbox list and message read needed different models — a single toggle seemed right until we looked closely at what each surface was actually doing. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
+            body: "The cost mandate and the user trust problem aligned perfectly, which made stakeholder buy-in easier than expected. The two-tap opt-in path is the detail I keep coming back to. It lets a user discover the feature through use rather than asking them to make a decision before they know if they want it. At 48 million daily users, designing AI features is really designing for trust. The feature only earns its place if people feel like it's working for them.",
           },
         ],
       },
@@ -331,11 +328,25 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 };
 
 type ContentBlock =
-  | { type: "text"; body: string }
-  | { type: "image"; src: string; alt: string; caption?: string }
-  | { type: "video"; src: string; caption?: string }
-  | { type: "subheading"; text: string };
-type Section = { number?: string; title: string; body?: string; content?: ContentBlock[] };
+  | { type: "text"; body: string | { text: string; highlight?: string }[] }
+  | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean }
+  | { type: "video"; src: string; caption?: string; placeholder?: boolean }
+  | { type: "subheading"; text: string; id?: string }
+  | {
+      type: "compare";
+      before: { src: string; alt: string; placeholder?: boolean };
+      after: { src: string; alt: string; placeholder?: boolean };
+      caption?: string;
+    }
+  | {
+      type: "annotated-image";
+      src: string;
+      alt: string;
+      placeholder?: boolean;
+      caption?: string;
+      annotations: { x: number; y: number; label: string }[];
+    };
+type Section = { number?: string; title: string; id?: string; body?: string; content?: ContentBlock[] };
 type Stat = { label: string; value: string };
 type Summary = { description: string; meta: { label: string; value: string }[] };
 type CaseStudy = {
@@ -346,8 +357,15 @@ type CaseStudy = {
   tags: string[];
   stats: Stat[];
   summary?: Summary;
+  tagline?: string;
   heroImage?: { src: string; alt: string };
+  heroMedia?: {
+    before: { src: string; alt: string; placeholder?: boolean };
+    after: { src: string; alt: string; placeholder?: boolean };
+    caption?: string;
+  };
   intro?: string;
+  navSections?: { id: string; label: string }[];
   sections: Section[];
 };
 
@@ -357,166 +375,238 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   if (!cs) notFound();
 
   return (
-    <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
-      {/* Nav */}
-      <nav style={{
-        
-        margin: "0 auto",
-        padding: "1.5rem 4rem",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        borderBottom: "1px solid var(--border)",
-      }}>
-        <Link href="/" style={{ fontSize: 15, fontWeight: 500, letterSpacing: "0.03em", textDecoration: "none", color: "var(--text)" }}>
-          IB Sobayo
-        </Link>
-        <Link href="/#work" style={{ fontSize: 13, color: "var(--muted)", textDecoration: "none", letterSpacing: "0.05em", textTransform: "uppercase" }}>
-          ← Work
-        </Link>
-      </nav>
-
-      {/* Case study header */}
-      <header style={{  margin: "0 auto", padding: "4rem 4rem 3rem" }}>
-        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginBottom: "1.5rem" }}>
-          {cs.tags.map(tag => (
-            <span key={tag} style={{
-              fontSize: 11,
-              letterSpacing: "0.07em",
-              textTransform: "uppercase",
-              color: "var(--muted)",
-              border: "1px solid var(--border)",
-              padding: "2px 8px",
-              borderRadius: 2,
-            }}>{tag}</span>
-          ))}
-        </div>
-
-        <h1 className="font-display" style={{
-          fontSize: "clamp(2.5rem, 7vw, 5rem)",
-          lineHeight: 1.05,
-          letterSpacing: "-0.02em",
-          marginBottom: "1.5rem",
-          maxWidth: 700,
+    <div style={{ background: "var(--bg)", minHeight: "100vh", position: "relative" }}>
+      <div style={{ position: "relative", zIndex: 1 }}>
+        {/* Nav */}
+        <nav style={{
+          margin: "0 auto",
+          padding: "1.5rem var(--page-pad)",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderBottom: "1px solid var(--border)",
         }}>
-          {cs.title}
-        </h1>
+          <Link href="/" style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.03em", textDecoration: "none", color: "var(--text)" }}>
+            IB Sobayo
+          </Link>
+          {!cs.navSections && (
+            <Link href="/#work" style={{ fontSize: 13, color: "var(--muted)", textDecoration: "none", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+              ← Work
+            </Link>
+          )}
+        </nav>
 
-        {cs.summary ? (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "4rem", alignItems: "start", marginBottom: "2.5rem" }}>
-            <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.7, fontWeight: 300 }}>
-              {cs.summary.description}
-            </p>
-            <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem", minWidth: 200 }}>
-              {cs.summary.meta.map(m => (
-                <div key={m.label}>
-                  <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{m.label}</p>
-                  <p style={{ fontSize: 14 }}>{m.value}</p>
+        <div className={cs.navSections ? "cs-grid" : undefined} style={cs.navSections ? {
+          margin: "0 auto",
+          padding: "0 var(--page-pad)",
+        } : undefined}>
+          {cs.navSections && (
+            <aside className="section-nav-wrapper" style={{ position: "sticky", top: "8rem", alignSelf: "start", zIndex: 3 }}>
+              <SectionNav items={cs.navSections} />
+            </aside>
+          )}
+
+          <div>
+          {/* Case study header + hero image sit on a full-bleed gray background
+              that's sized to match this container's natural content height,
+              no JS measurement needed, the fill just fills its positioned parent. */}
+          <div
+            id="hero-container"
+            className={cs.navSections ? "grid-breakout" : undefined}
+            style={cs.navSections ? { position: "relative" } : undefined}
+          >
+          {cs.navSections && (
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                top: 0,
+                bottom: 0,
+                left: "50%",
+                width: "100vw",
+                transform: "translateX(-50%)",
+                background: "#6b6b6b",
+                zIndex: 0,
+              }}
+            />
+          )}
+          <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: "2.5rem 2.5rem 0" } : undefined}>
+          <header style={{ margin: cs.navSections ? undefined : "0 auto", padding: cs.navSections ? 0 : "4rem var(--page-pad) 3rem" }}>
+              <h1 className="font-display" style={{
+                fontSize: "clamp(2.5rem, 6vw, 3.75rem)",
+                fontWeight: 400,
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                textAlign: "center",
+                color: cs.heroImage ? "#fff" : undefined,
+                marginBottom: cs.tagline ? "1.5rem" : (cs.navSections ? "1rem" : "3rem"),
+              }}>
+                {cs.title}
+              </h1>
+
+            {cs.tagline && (
+              <p style={{ fontSize: "1.1rem", lineHeight: 1.5, fontWeight: 400, color: cs.heroImage ? "#fff" : "var(--text)", maxWidth: 640, marginBottom: "3rem" }}>
+                {cs.tagline}
+              </p>
+            )}
+
+            {cs.summary ? (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 220px", gap: "4rem", alignItems: "start", marginBottom: "2.5rem" }}>
+                {/* Left: description */}
+                <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.6, fontWeight: 400, maxWidth: 480 }}>
+                  {cs.summary.description}
+                </p>
+                {/* Right: meta */}
+                <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
+                  {cs.summary.meta.map(m => (
+                    <div key={m.label}>
+                      <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 6 }}>{m.label}</p>
+                      <p style={{ fontSize: 14, lineHeight: 1.5 }}>{m.value}</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ) : cs.description && (
+              <>
+                <p style={{ fontSize: "1.05rem", color: "var(--muted)", lineHeight: 1.6, fontWeight: 400, marginBottom: "2.5rem" }}>
+                  {cs.description}
+                </p>
+                <div style={{
+                  display: "flex",
+                  gap: "3rem",
+                  borderTop: "1px solid var(--border)",
+                  borderBottom: "1px solid var(--border)",
+                  padding: "1.25rem 0",
+                  flexWrap: "wrap",
+                }}>
+                  <div>
+                    <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Role</p>
+                    <p style={{ fontSize: 14 }}>{cs.role}</p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Year</p>
+                    <p style={{ fontSize: 14 }}>{cs.timeline}</p>
+                  </div>
+                  <div>
+                    <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Company</p>
+                    <p style={{ fontSize: 14 }}>Yahoo Mail</p>
+                  </div>
+                  {cs.stats.map(s => (
+                    <div key={s.label}>
+                      <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{s.label}</p>
+                      <p style={{ fontSize: 14, color: "var(--accent)", fontWeight: 700 }}>{s.value}</p>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </header>
+
+          {/* Hero image placeholder: kept at the same footprint (image removed
+              for now, IB will crop/place the real asset by hand). */}
+          {cs.heroImage && (
+            <div
+              style={{
+                margin: cs.navSections ? undefined : "0 var(--page-pad) 4rem",
+                aspectRatio: cs.navSections ? "6688 / 4040" : undefined,
+              }}
+            />
+          )}
           </div>
-        ) : (
-          <>
-            <p style={{ fontSize: "1.1rem", color: "var(--muted)", lineHeight: 1.6, maxWidth: 540, fontWeight: 300, marginBottom: "2.5rem" }}>
-              {cs.description}
-            </p>
-            <div style={{
-              display: "flex",
-              gap: "3rem",
-              borderTop: "1px solid var(--border)",
-              borderBottom: "1px solid var(--border)",
-              padding: "1.25rem 0",
-              flexWrap: "wrap",
-            }}>
-              <div>
-                <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Role</p>
-                <p style={{ fontSize: 14 }}>{cs.role}</p>
-              </div>
-              <div>
-                <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Year</p>
-                <p style={{ fontSize: 14 }}>{cs.timeline}</p>
-              </div>
-              <div>
-                <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>Company</p>
-                <p style={{ fontSize: 14 }}>Yahoo Mail</p>
-              </div>
-              {cs.stats.map(s => (
-                <div key={s.label}>
-                  <p style={{ fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--muted)", marginBottom: 4 }}>{s.label}</p>
-                  <p style={{ fontSize: 14, color: "var(--accent)", fontWeight: 500 }}>{s.value}</p>
-                </div>
-              ))}
-            </div>
-          </>
-        )}
-      </header>
-
-      {/* Hero image */}
-      {cs.heroImage && (
-        <div style={{  margin: "0 auto", padding: "0 4rem", marginBottom: "3rem" }}>
-          <img src={cs.heroImage.src} alt={cs.heroImage.alt} style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
-        </div>
-      )}
+          </div>
 
       {/* Intro */}
       {cs.intro && (
-        <div style={{  margin: "0 auto", padding: "0 4rem" }}>
-          <p style={{ fontSize: "1.1rem", lineHeight: 1.8, maxWidth: 600, fontWeight: 300, color: "var(--muted)", marginBottom: "4rem" }}>
+        <div style={{  margin: "0 auto", padding: cs.navSections ? 0 : "0 var(--page-pad)" }}>
+          <p style={{ fontSize: "1.05rem", lineHeight: 1.6, fontWeight: 400, color: "var(--muted)", marginBottom: "4rem" }}>
             {cs.intro}
           </p>
         </div>
       )}
 
       {/* Case study body */}
-      <main style={{  margin: "0 auto", padding: "0 4rem 6rem" }}>
+      <main style={{  margin: "0 auto", padding: cs.navSections ? "0 0 6rem" : "0 var(--page-pad) 6rem" }}>
         {cs.sections.map((section, i) => (
-          <section key={i} style={{
-            padding: "5rem 0",
+          <section key={i} id={section.id} style={{
+            padding: "2.75rem 0",
+            scrollMarginTop: "6rem",
           }}>
             {section.number && (
               <div className="section-number" style={{ marginBottom: "1rem" }}>{section.number}</div>
             )}
             <div>
-              <h2 style={{
-                fontSize: "1.5rem",
-                fontWeight: 400,
-                marginBottom: "1.25rem",
-                letterSpacing: "-0.01em",
-              }}>
-                {section.title}
-              </h2>
+              {section.title && (
+                <h2 className="font-display" style={{
+                  fontSize: "22px",
+                  fontWeight: 700,
+                  lineHeight: 1.3,
+                  marginBottom: "12px",
+                  letterSpacing: "-0.01em",
+                }}>
+                  {section.title}
+                </h2>
+              )}
               {section.body && (
-                <p style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: "100%" }}>
+                <p style={{ fontSize: "16px", lineHeight: 1.6, color: "var(--muted)", maxWidth: "100%", fontWeight: 400 }}>
                   {section.body}
                 </p>
               )}
               {section.content && section.content.map((block, j) => {
                 if (block.type === "subheading") return (
-                  <h3 key={j} style={{ fontSize: "0.95rem", fontWeight: 500, letterSpacing: "0.04em", textTransform: "uppercase", color: "var(--text)", marginTop: j === 0 ? 0 : "2.5rem", marginBottom: "0.75rem" }}>
+                  <h3 key={j} id={block.id} style={{ fontSize: "14px", fontWeight: 700, letterSpacing: "-0.01em", color: "var(--text)", marginTop: 0, marginBottom: 0, scrollMarginTop: "6rem" }}>
                     {block.text}
                   </h3>
                 );
                 if (block.type === "text") return (
-                  <p key={j} style={{ fontSize: "1rem", lineHeight: 1.75, color: "var(--muted)", maxWidth: "100%", marginTop: j === 0 ? 0 : "1.25rem" }}>
-                    {block.body}
+                  <p key={j} style={{
+                    fontSize: Array.isArray(block.body) ? "22px" : "16px",
+                    lineHeight: Array.isArray(block.body) ? 1.4 : 1.6,
+                    fontWeight: 400,
+                    color: "var(--muted)",
+                    maxWidth: "100%",
+                    marginTop: 0,
+                  }}>
+                    {Array.isArray(block.body)
+                      ? block.body.map((seg, k) =>
+                          seg.highlight ? (
+                            <span key={k} style={{ background: seg.highlight, padding: "0.05em 0.3em", borderRadius: 3, boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>
+                              {seg.text}
+                            </span>
+                          ) : (
+                            <span key={k}>{seg.text}</span>
+                          )
+                        )
+                      : block.body}
                   </p>
                 );
                 if (block.type === "image") return (
-                  <figure key={j} style={{ marginTop: "2.5rem", marginBottom: "2.5rem" }}>
-                    <img src={block.src} alt={block.alt} style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
+                  <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+                    <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} kind="image" style={{ borderRadius: 4 }} />
                     {block.caption && (
-                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em" }}>{block.caption}</figcaption>
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
                   </figure>
                 );
                 if (block.type === "video") return (
-                  <figure key={j} style={{ marginTop: "2rem", marginBottom: 0 }}>
-                    <video src={block.src} controls style={{ width: "100%", borderRadius: 4, display: "block", background: "var(--border)" }} />
+                  <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+                    <MediaFrame src={block.src} alt={block.caption ?? "Prototype video"} placeholder={block.placeholder} kind="video" style={{ borderRadius: 4 }} />
                     {block.caption && (
-                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em" }}>{block.caption}</figcaption>
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
                   </figure>
+                );
+                if (block.type === "annotated-image") return (
+                  <AnnotatedImage
+                    key={j}
+                    src={block.src}
+                    alt={block.alt}
+                    placeholder={block.placeholder}
+                    annotations={block.annotations}
+                    caption={block.caption}
+                  />
+                );
+                if (block.type === "compare") return (
+                  <BeforeAfterSlider key={j} before={block.before} after={block.after} caption={block.caption} />
                 );
                 return null;
               })}
@@ -524,13 +614,16 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </section>
         ))}
       </main>
+        </div>
+        </div>
+      </div>
 
       {/* Footer */}
       <footer style={{
         borderTop: "1px solid var(--border)",
         
         margin: "0 auto",
-        padding: "4rem",
+        padding: "4rem var(--page-pad)",
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
