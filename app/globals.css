@@ -127,3 +127,113 @@ button:focus-visible {
     padding-right: max(2rem, calc((100vw - 1100px) / 2)) !important;
   }
 }
+
+/* Case study images: in the wide layout they extend a little into the right
+   margin so they read bigger than the text column (up to 120px). */
+:root {
+  --cs-media-extra: 0px;
+}
+
+@media (min-width: 900px) {
+  .cs-grid {
+    --cs-media-extra: clamp(0px, calc((100vw - 1100px) / 2 - 2rem), 120px);
+  }
+
+  .cs-grid main figure {
+    width: calc(100% + var(--cs-media-extra));
+  }
+}
+
+/* Visually hidden, still read by screen readers. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Expandable image trigger: hover hint, and a focus ring that wraps the image. */
+.media-expand {
+  transition: opacity 0.15s;
+}
+
+.media-expand:hover {
+  opacity: 0.92;
+}
+
+/* Drawn inside the edge so annotated images (which clip their overflow)
+   still show the whole ring. */
+.media-expand:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 12px;
+}
+
+/* Full-screen image viewer */
+.media-lightbox {
+  border: 0;
+  padding: 0;
+  margin: auto;
+  max-width: 100vw;
+  max-height: 100vh;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  display: none;
+  cursor: zoom-out;
+}
+
+.media-lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-lightbox::backdrop {
+  background: rgba(10, 10, 10, 0.88);
+}
+
+.media-lightbox-img {
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100vh - 6rem);
+  object-fit: contain;
+  border-radius: 12px;
+  cursor: default;
+}
+
+/* 44x44 target; white on the dark backdrop is ~17:1. */
+.media-lightbox-close {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+}
+
+.media-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.media-lightbox-close:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .media-expand {
+    transition: none;
+  }
+}
