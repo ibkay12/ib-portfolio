@@ -109,7 +109,7 @@ button:focus-visible {
     --cs-nav: 200px;
     --cs-gap: clamp(2rem, 4vw, 56px); /* tighter than Natalie's 100px, per IB */
     display: grid;
-    grid-template-columns: var(--cs-nav) minmax(0, 1fr);
+    grid-template-columns: var(--cs-nav) minmax(0, 800px); /* text column caps at 800px; leftover space widens the right margin */
     column-gap: var(--cs-gap);
     max-width: calc(1100px + 4rem);
     margin: 0 auto;
@@ -118,7 +118,8 @@ button:focus-visible {
 
   .grid-breakout {
     margin-left: calc(0px - var(--cs-nav) - var(--cs-gap));
-    width: calc(100% + var(--cs-nav) + var(--cs-gap));
+    /* Full layout width (not just menu + text), so the header title stays centred. */
+    width: calc(100vw - 2 * max(2rem, calc((100vw - 1100px) / 2)));
   }
 
   /* Top bar and footer line up with the menu and text column. */
