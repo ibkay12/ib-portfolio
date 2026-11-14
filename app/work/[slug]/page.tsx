@@ -590,7 +590,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     fontWeight: 400,
                     color: "var(--muted)",
                     maxWidth: "100%",
-                    marginTop: 0,
+                    // Breathing room between a paragraph and whatever came before it.
+                    marginTop: j === 0 ? 0 : "2rem",
                   }}>
                     {Array.isArray(block.body)
                       ? block.body.map((seg, k) =>
@@ -606,7 +607,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   </p>
                 );
                 if (block.type === "image") return (
-                  <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
                     <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} kind="image" style={{ borderRadius: 12 }} />
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
@@ -614,7 +615,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   </figure>
                 );
                 if (block.type === "image-row") return (
-                  <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
                     <div style={{ display: "grid", gridTemplateColumns: block.stack ? "minmax(0, 1fr)" : `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" || block.stack ? "1.5rem" : "0.75rem" }}>
                       {block.images.map((img, k) => (
                         <div key={k}>
@@ -631,7 +632,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                   </figure>
                 );
                 if (block.type === "video") return (
-                  <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
                     <MediaFrame src={block.src} alt={block.caption ?? "Prototype video"} placeholder={block.placeholder} kind="video" style={{ borderRadius: 12 }} />
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>

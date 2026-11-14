@@ -106,16 +106,12 @@ function ExpandableImage({ src, alt, style, crop }: { src: string; alt: string; 
         {/* The image's alt text is the button's name; "View larger" is added
             so screen reader users know what activating it does. */}
         {crop ? (
-          // Zoomed-in view: a window onto part of the image.
+          // Zoomed-in view: a window onto part of the image, framed like the
+          // full-size mockups (white panel, ~3% padding, soft shadow on the screen).
+          <span className="media-frame" style={{ borderRadius: style?.borderRadius ?? 12 }}>
           <span
-            style={{
-              display: "block",
-              position: "relative",
-              overflow: "hidden",
-              aspectRatio: `${crop.w * crop.imageRatio} / ${crop.h}`,
-              background: "var(--border)",
-              ...style,
-            }}
+            className="media-frame-screen"
+            style={{ aspectRatio: `${crop.w * crop.imageRatio} / ${crop.h}` }}
           >
             <img
               src={src}
@@ -128,6 +124,7 @@ function ExpandableImage({ src, alt, style, crop }: { src: string; alt: string; 
                 top: `${(-crop.y / crop.h) * 100}%`,
               }}
             />
+          </span>
           </span>
         ) : (
           <img

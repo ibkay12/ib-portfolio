@@ -238,3 +238,19 @@ button:focus-visible {
     transition: none;
   }
 }
+
+/* Frame for zoomed-in screenshots, matched to the white panel and soft
+   shadow baked into the full-size mockup images. */
+.media-frame {
+  display: block;
+  background: #fff;
+  padding: 3.3% 3.3%;
+}
+
+.media-frame-screen {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06), 0 8px 28px rgba(0, 0, 0, 0.08);
+}

@@ -19,7 +19,7 @@ export function AnnotatedImage({
   caption?: string;
 }) {
   return (
-    <figure style={{ marginTop: "1.25rem", marginBottom: 0 }}>
+    <figure style={{ marginTop: "1.5rem", marginBottom: 0 }}>
       <div style={{ position: "relative", borderRadius: 12, overflow: "hidden" }}>
         <MediaFrame src={src} alt={alt} placeholder={placeholder} kind="image" />
         {annotations.map((a, i) => (
