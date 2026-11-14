@@ -2,15 +2,20 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 
+/** Part of the image to show inline, as fractions of its width/height (0 to 1).
+    The full image still opens when clicked. */
+export type Crop = { x: number; y: number; w: number; h: number; imageRatio: number };
+
 type MediaFrameProps = {
   src: string;
+  crop?: Crop;
   alt: string;
   placeholder?: boolean;
   kind?: "image" | "video";
   style?: CSSProperties;
 };
 
-export function MediaFrame({ src, alt, placeholder, kind = "image", style }: MediaFrameProps) {
+export function MediaFrame({ src, alt, placeholder, kind = "image", style, crop }: MediaFrameProps) {
   if (placeholder) {
     return (
       <div
@@ -48,7 +53,7 @@ export function MediaFrame({ src, alt, placeholder, kind = "image", style }: Med
     );
   }
 
-  return <ExpandableImage src={src} alt={alt} style={style} />;
+  return <ExpandableImage src={src} alt={alt} style={style} crop={crop} />;
 }
 
 /**
@@ -56,7 +61,7 @@ export function MediaFrame({ src, alt, placeholder, kind = "image", style }: Med
  * Uses the native <dialog> element: it traps focus, closes on Esc, and makes
  * the rest of the page inert. Focus goes back to the image when it closes.
  */
-function ExpandableImage({ src, alt, style }: { src: string; alt: string; style?: CSSProperties }) {
+function ExpandableImage({ src, alt, style, crop }: { src: string; alt: string; style?: CSSProperties; crop?: Crop }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -100,11 +105,37 @@ function ExpandableImage({ src, alt, style }: { src: string; alt: string; style?
       >
         {/* The image's alt text is the button's name; "View larger" is added
             so screen reader users know what activating it does. */}
-        <img
-          src={src}
-          alt={alt}
-          style={{ width: "100%", display: "block", background: "var(--border)", ...style }}
-        />
+        {crop ? (
+          // Zoomed-in view: a window onto part of the image.
+          <span
+            style={{
+              display: "block",
+              position: "relative",
+              overflow: "hidden",
+              aspectRatio: `${crop.w * crop.imageRatio} / ${crop.h}`,
+              background: "var(--border)",
+              ...style,
+            }}
+          >
+            <img
+              src={src}
+              alt={alt}
+              style={{
+                position: "absolute",
+                width: `${100 / crop.w}%`,
+                maxWidth: "none",
+                left: `${(-crop.x / crop.w) * 100}%`,
+                top: `${(-crop.y / crop.h) * 100}%`,
+              }}
+            />
+          </span>
+        ) : (
+          <img
+            src={src}
+            alt={alt}
+            style={{ width: "100%", display: "block", background: "var(--border)", ...style }}
+          />
+        )}
         <span className="sr-only">, view larger</span>
       </button>
 

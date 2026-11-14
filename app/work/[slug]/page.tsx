@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { MediaFrame } from "../../components/MediaFrame";
+import { MediaFrame, type Crop } from "../../components/MediaFrame";
 import { BeforeAfterSlider } from "../../components/BeforeAfterSlider";
 import { AnnotatedImage } from "../../components/AnnotatedImage";
 import { SectionNav } from "../../components/SectionNav";
@@ -228,21 +228,25 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             images: [
               {
                 src: "/images/ai-summaries/placement-below-subject.webp",
+                crop: { x: 0.12, y: 0.157, w: 0.5925, h: 0.269, imageRatio: 2000 / 1208 },
                 alt: "Placement option: Get takeaways and View schedule buttons directly below the subject line",
                 label: "Below the subject line",
               },
               {
                 src: "/images/ai-summaries/placement-action-bar.webp",
+                crop: { x: 0.12, y: 0.157, w: 0.5925, h: 0.269, imageRatio: 2000 / 1208 },
                 alt: "Placement option: a Summarize button in the top action bar, next to the navigation arrows",
                 label: "In the action bar",
               },
               {
                 src: "/images/ai-summaries/placement-message-header.webp",
+                crop: { x: 0.12, y: 0.157, w: 0.5925, h: 0.269, imageRatio: 2000 / 1208 },
                 alt: "Placement option: Get takeaways and View schedule buttons in the message header, beside the sender's Visit site button",
                 label: "In the message header (shipped)",
               },
             ],
-            caption: "Three placements explored. Message header won. Click any to see it larger.",
+            stack: true,
+            caption: "Three placements explored. Message header won. Click any to see the full screen.",
           },
           {
             type: "text",
@@ -348,7 +352,9 @@ type ContentBlock =
       type: "image-row";
       /** "phone" caps each image at 300px so portrait screens don't get huge. */
       size?: "phone";
-      images: { src: string; alt: string; label?: string; placeholder?: boolean }[];
+      /** One per row instead of side by side. */
+      stack?: boolean;
+      images: { src: string; alt: string; label?: string; placeholder?: boolean; crop?: Crop }[];
       caption?: string;
     }
   | { type: "subheading"; text: string; id?: string }
@@ -609,10 +615,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "image-row") return (
                   <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
-                    <div style={{ display: "grid", gridTemplateColumns: `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" ? "1.5rem" : "0.75rem" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: block.stack ? "minmax(0, 1fr)" : `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" || block.stack ? "1.5rem" : "0.75rem" }}>
                       {block.images.map((img, k) => (
                         <div key={k}>
-                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} kind="image" style={{ borderRadius: 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
+                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} crop={img.crop} kind="image" style={{ borderRadius: 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
                           {img.label && (
                             <p style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.4rem", textAlign: "center" }}>{img.label}</p>
                           )}
