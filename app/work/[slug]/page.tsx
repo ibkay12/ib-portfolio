@@ -224,11 +224,25 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             body: "The bet: move inbox list summaries to opt-out and message read to on-demand, matching how deliberately each surface gets used. Scanning a list happens before anything's been decided, so summaries there earn trust passively; message read is already a deliberate action, so it asks each time instead. The button itself landed in the message header after testing placements below the subject line and in the action bar, the one spot that didn't compete with the sender's own CTA.",
           },
           {
-            type: "image",
-            src: "/images/ai-summaries/button-placement-explorations.png",
-            alt: "Button placement explorations: below subject line vs message header",
-            caption: "Three placements explored. Message header won.",
-            placeholder: true,
+            type: "image-row",
+            images: [
+              {
+                src: "/images/ai-summaries/placement-below-subject.webp",
+                alt: "Placement option: Get takeaways and View schedule buttons directly below the subject line",
+                label: "Below the subject line",
+              },
+              {
+                src: "/images/ai-summaries/placement-action-bar.webp",
+                alt: "Placement option: a Summarize button in the top action bar, next to the navigation arrows",
+                label: "In the action bar",
+              },
+              {
+                src: "/images/ai-summaries/placement-message-header.webp",
+                alt: "Placement option: Get takeaways and View schedule buttons in the message header, beside the sender's Visit site button",
+                label: "In the message header (shipped)",
+              },
+            ],
+            caption: "Three placements explored. Message header won. Click any to see it larger.",
           },
           {
             type: "text",
@@ -283,6 +297,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           },
           {
             type: "image-row",
+            size: "phone",
             images: [
               {
                 src: "/images/ai-summaries/onboarding-mobile.png",
@@ -331,7 +346,9 @@ type ContentBlock =
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
   | {
       type: "image-row";
-      images: { src: string; alt: string; placeholder?: boolean }[];
+      /** "phone" caps each image at 300px so portrait screens don't get huge. */
+      size?: "phone";
+      images: { src: string; alt: string; label?: string; placeholder?: boolean }[];
       caption?: string;
     }
   | { type: "subheading"; text: string; id?: string }
@@ -592,9 +609,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "image-row") return (
                   <figure key={j} style={{ marginTop: "1.25rem", marginBottom: 0 }}>
-                    <div style={{ display: "grid", gridTemplateColumns: `repeat(${block.images.length}, minmax(0, 300px))`, justifyContent: "center", gap: "1.5rem" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" ? "1.5rem" : "0.75rem" }}>
                       {block.images.map((img, k) => (
-                        <MediaFrame key={k} src={img.src} alt={img.alt} placeholder={img.placeholder} kind="image" style={{ borderRadius: 12, ...(img.placeholder ? { aspectRatio: "9 / 19.5" } : {}) }} />
+                        <div key={k}>
+                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} kind="image" style={{ borderRadius: 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
+                          {img.label && (
+                            <p style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.4rem", textAlign: "center" }}>{img.label}</p>
+                          )}
+                        </div>
                       ))}
                     </div>
                     {block.caption && (
