@@ -183,7 +183,9 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     heroImage: {
       src: "/images/ai-summaries/hero.png",
-      alt: "Yahoo Mail onboarding banner: 'Turn on message summaries?' with a live preview of summarized emails",
+      // Trims the heavy shadow baked into the PNG; the page adds a soft one.
+      crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.843, imageRatio: 6688 / 4040 },
+      alt: "Yahoo Mail inbox with a 'Turn on message summaries?' banner previewing summarized emails",
     },
     heroMedia: {
       before: {
@@ -263,12 +265,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           {
             type: "text",
             body: "Users had just had summaries turned off, so \"Turn on message summaries?\" needed to show, not tell. The onboarding card animates through a real email instead, subject line into a shimmer transition into the summary, prototyped in Claude Code before engineering started so we could test the motion early.",
-          },
-          {
-            type: "image",
-            src: "/images/ai-summaries/hero.png",
-            alt: "Web onboarding banner: 'Turn on message summaries?' with a live preview of summarized emails",
-            caption: "Web onboarding banner. Value demonstrated, not described.",
           },
           {
             type: "video",
@@ -387,7 +383,7 @@ type CaseStudy = {
   stats: Stat[];
   summary?: Summary;
   tagline?: string;
-  heroImage?: { src: string; alt: string };
+  heroImage?: { src: string; alt: string; crop?: Crop };
   heroMedia?: {
     before: { src: string; alt: string; placeholder?: boolean };
     after: { src: string; alt: string; placeholder?: boolean };
@@ -531,15 +527,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             )}
           </header>
 
-          {/* Hero image placeholder: kept at the same footprint (image removed
-              for now, IB will crop/place the real asset by hand). */}
+          {/* Final design, shown up front like Natalie Almosa's case study. */}
           {cs.heroImage && (
-            <div
-              style={{
-                margin: cs.navSections ? undefined : "0 var(--page-pad) 4rem",
-                aspectRatio: cs.navSections ? "6688 / 4040" : undefined,
-              }}
-            />
+            <div style={{ margin: cs.navSections ? undefined : "0 var(--page-pad) 4rem", paddingBottom: cs.navSections ? "2.5rem" : undefined }}>
+              <MediaFrame
+                src={cs.heroImage.src}
+                alt={cs.heroImage.alt}
+                crop={cs.heroImage.crop}
+                bare
+                kind="image"
+                style={{ borderRadius: 12 }}
+              />
+            </div>
           )}
           </div>
           </div>
