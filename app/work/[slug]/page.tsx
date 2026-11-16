@@ -575,8 +575,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "text") return (
                   <p key={j} style={{
-                    fontSize: Array.isArray(block.body) ? "22px" : "16px",
-                    lineHeight: Array.isArray(block.body) ? 1.4 : 1.6,
+                    fontSize: Array.isArray(block.body) ? "19px" : "16px", // opening paragraph, was 22px
+                    lineHeight: Array.isArray(block.body) ? 1.5 : 1.6,
                     fontWeight: 400,
                     color: "var(--muted)",
                     maxWidth: "100%",
