@@ -168,6 +168,13 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview: {
       lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
+      image: {
+        src: "/images/ai-summaries/final-message-read.webp",
+        // Trims the white margin and baked shadow; the page adds its own frame.
+        crop: { x: 0.05, y: 0.071, w: 0.9, h: 0.835, imageRatio: 2000 / 1208 },
+        alt: "Final Yahoo Mail message read view with Summarize and Add to calendar buttons in the message header, beside the sender's Visit site button",
+        caption: "The final message read view: Summarize waits in the message header until you ask for it.",
+      },
     },
     navSections: [
       { id: "overview", label: "Introduction" },
@@ -388,7 +395,7 @@ type CaseStudy = {
   intro?: string;
   /** Natalie Almosa-style intro under the header: a dark lead line, a gray
       paragraph about the role, then small label/value rows. */
-  overview?: { lead: string; body: string; meta?: { label: string; value: string }[] };
+  overview?: { lead: string; body: string; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop } };
   navSections?: { id: string; label: string }[];
   sections: Section[];
 };
@@ -559,6 +566,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p style={{ fontSize: 16, lineHeight: 1.5, color: "#6e6e6e", marginTop: 8 }}>
               {cs.overview.body}
             </p>
+            {cs.overview.image && (
+              <figure style={{ marginTop: "2rem", marginBottom: 0 }}>
+                <MediaFrame src={cs.overview.image.src} alt={cs.overview.image.alt} crop={cs.overview.image.crop} kind="image" style={{ borderRadius: 12 }} />
+                {cs.overview.image.caption && (
+                  <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{cs.overview.image.caption}</figcaption>
+                )}
+              </figure>
+            )}
             {cs.overview.meta && (
               <dl style={{ marginTop: "2.5rem", display: "grid", gridTemplateColumns: "140px 1fr", rowGap: 6, fontSize: 14, lineHeight: 1.4 }}>
                 {cs.overview.meta.map(m => (
