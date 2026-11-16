@@ -410,7 +410,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
     <div style={{ background: "var(--bg)", minHeight: "100vh", position: "relative" }}>
       <div style={{ position: "relative", zIndex: 1 }}>
         {/* Nav */}
-        <nav className={cs.navSections ? "cs-edge" : undefined} style={{
+        <nav style={{
           margin: "0 auto",
           padding: "1.5rem var(--page-pad)",
           display: "flex",
@@ -449,9 +449,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 position: "absolute",
                 top: 0,
                 bottom: 0,
-                left: "50%",
-                width: "100vw",
-                transform: "translateX(-50%)",
+                // Bleeds out to the window edges using the page margin, rather
+                // than 100vw (which includes the scrollbar and caused sideways scroll).
+                left: "calc(-1 * var(--page-pad))",
+                right: "calc(-1 * var(--page-pad))",
                 background: "#6b6b6b",
                 borderRadius: "0 0 46px 46px",
                 zIndex: 0,
@@ -685,7 +686,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       </div>
 
       {/* Footer */}
-      <footer className={cs.navSections ? "cs-edge" : undefined} style={{
+      <footer style={{
         borderTop: "1px solid var(--border)",
         
         margin: "0 auto",
