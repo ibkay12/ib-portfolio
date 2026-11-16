@@ -84,11 +84,11 @@ body {
 }
 
 /* Case study layout, modelled on Natalie Almosa's Notion Mail case study:
-   at 1440px wide that's a 170px outer margin, 200px menu, 100px gap and
+   at 1440px wide that's a 170px outer margin, 126px menu, 24px gap and
    an 800px text column. */
 .section-nav-wrapper {
   display: none;
-  width: 200px;
+  width: 126px;
 }
 
 .cs-grid {
@@ -114,8 +114,10 @@ button:focus-visible {
   }
 
   .cs-grid {
-    --cs-nav: 200px;
-    --cs-gap: clamp(2rem, 4vw, 56px); /* tighter than Natalie's 100px, per IB */
+    /* Menu (126) + gap (24) = 150px, which is exactly the space left of an
+       800px column centred in the 1100px layout, so the text sits centred. */
+    --cs-nav: 126px;
+    --cs-gap: 24px;
     display: grid;
     grid-template-columns: var(--cs-nav) minmax(0, 1fr);
     column-gap: var(--cs-gap);
@@ -125,6 +127,7 @@ button:focus-visible {
   /* Text column caps at 800px; leftover space widens the right margin. */
   .cs-grid main {
     max-width: 800px;
+    margin-left: 0 !important; /* start right after the menu, which lands it centred on the page */
   }
 
   /* Header spans the full layout width (menu + text), so the title stays centred. */
