@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FooterLinks } from "../components/FooterLinks";
+import { Logo } from "../components/Logo";
 
 export const metadata: Metadata = {
   title: "About · IB Sobayo",
@@ -36,9 +37,7 @@ export default function About() {
             alignItems: "center",
           }}
         >
-          <Link href="/" style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.03em", textDecoration: "none", color: "var(--text)" }}>
-            IB Sobayo
-          </Link>
+          <Logo />
           <div style={{ display: "flex", gap: "2rem" }}>
             <Link href="/#work" style={linkStyle}>Work</Link>
             <Link href="/about" aria-current="page" style={{ ...linkStyle, color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 4 }}>

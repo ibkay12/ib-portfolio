@@ -4,6 +4,7 @@ import { MediaFrame, type Crop } from "../../components/MediaFrame";
 import { BeforeAfterSlider } from "../../components/BeforeAfterSlider";
 import { AnnotatedImage } from "../../components/AnnotatedImage";
 import { SectionNav } from "../../components/SectionNav";
+import { Logo } from "../../components/Logo";
 
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
@@ -417,9 +418,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           alignItems: "center",
           borderBottom: "1px solid var(--border)",
         }}>
-          <Link href="/" style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.03em", textDecoration: "none", color: "var(--text)" }}>
-            IB Sobayo
-          </Link>
+          <Logo />
           {!cs.navSections && (
             <Link href="/#work" style={{ fontSize: 13, color: "var(--muted)", textDecoration: "none", letterSpacing: "0.05em", textTransform: "uppercase" }}>
               ← Work

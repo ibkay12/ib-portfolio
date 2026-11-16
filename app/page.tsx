@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { WorkCard } from "./components/WorkCard";
 import { FooterLinks } from "./components/FooterLinks";
+import { Logo } from "./components/Logo";
 
 const TICKER_ITEMS = [
   { label: "Folder open rate", stat: "+5.83%" },
@@ -63,9 +64,7 @@ export default function Home() {
         justifyContent: "space-between",
         alignItems: "center",
       }}>
-        <span style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.03em" }}>
-          IB Sobayo
-        </span>
+        <Logo />
         <div style={{ display: "flex", gap: "2rem" }}>
           {["Work", "About"].map((link) => (
             <a
