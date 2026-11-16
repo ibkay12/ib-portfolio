@@ -11,7 +11,8 @@
      the layout is 1100px wide, centred, with at least 1rem (2rem on desktop) each side. */
   --page-pad: max(1rem, calc((100vw - 1100px) / 2));
   /* Soft purple-to-blue wash used behind the header and screenshots. */
-  --backdrop: linear-gradient(135deg, #ece6fb 0%, #e6ecfa 55%, #e2f0f7 100%);
+  /* Richer than before so screenshots have something to sit on. */
+  --backdrop: linear-gradient(135deg, #d8cbf6 0%, #cfd9f5 50%, #c6e3f0 100%);
 }
 
 * {
@@ -305,4 +306,14 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 50%;
+}
+
+/* Screenshot that runs off the panel's right and bottom edges (like Natalie Almosa's). */
+.media-frame--bleed {
+  padding: 6% 0 0 6%;
+  overflow: hidden;
+}
+
+.media-frame--bleed .media-frame-screen {
+  border-radius: 10px 0 0 0;
 }

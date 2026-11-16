@@ -221,10 +221,19 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           {
             type: "image",
             src: "/images/ai-summaries/context.png",
-            // Desktop window only (the phone on the right is cropped out).
-            crop: { x: 0.0545, y: 0.098, w: 0.688, h: 0.793, imageRatio: 8728 / 4248 },
+            // Left part of the desktop inbox, bleeding off the panel's right and bottom edges.
+            crop: { x: 0.0545, y: 0.098, w: 0.5, h: 0.6, imageRatio: 8728 / 4248 },
+            bleed: true,
             alt: "Yahoo Mail desktop inbox where message snippets are replaced by automatic AI summaries",
             caption: "The inbox before: AI summaries on by default for every user, before any opt-in.",
+          },
+          {
+            type: "image",
+            src: "/images/ai-summaries/before-message-read.webp",
+            crop: { x: 0.05, y: 0.071, w: 0.7, h: 0.53, imageRatio: 2000 / 1208 },
+            bleed: true,
+            alt: "Yahoo Mail message read before the change: an automatic AI summary card fills the top of the email, above the subject line",
+            caption: "Message read before: a summary card sat on top of every email, whether you wanted one or not.",
           },
         ],
       },
@@ -353,7 +362,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
 
 type ContentBlock =
   | { type: "text"; body: string | { text: string; highlight?: string }[] }
-  | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean; crop?: Crop }
+  | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean; crop?: Crop; bleed?: boolean }
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
   | {
       type: "image-row";
@@ -667,7 +676,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 );
                 if (block.type === "image") return (
                   <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
-                    <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} crop={block.crop} kind="image" style={{ borderRadius: 12 }} />
+                    <MediaFrame src={block.src} alt={block.alt} placeholder={block.placeholder} crop={block.crop} bleed={block.bleed} kind="image" style={{ borderRadius: 12 }} />
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
