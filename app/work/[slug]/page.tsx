@@ -449,7 +449,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: "2.5rem 2.5rem 0" } : undefined}>
           <header style={{ margin: cs.navSections ? undefined : "0 auto", padding: cs.navSections ? 0 : "4rem var(--page-pad) 3rem" }}>
               <h1 className="font-display" style={{
-                fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", // was up to 60px; now up to 40px
+                fontSize: "clamp(2.5rem, 6vw, 3.75rem)",
                 fontWeight: 400,
                 lineHeight: 1.05,
                 letterSpacing: "-0.02em",
