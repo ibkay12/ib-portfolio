@@ -269,3 +269,10 @@ body {
   transform: translateX(-50%);
   margin-top: 0.5rem;
 }
+
+/* Header image is cut off by the header edge, so its bottom corners stay square. */
+.hero-media .media-frame-screen {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  box-shadow: none;
+}
