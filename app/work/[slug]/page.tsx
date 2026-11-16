@@ -180,7 +180,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     heroImage: {
       src: "/images/ai-summaries/hero.png",
       // Trims the heavy shadow baked into the PNG; the page adds a soft one.
-      crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.843, imageRatio: 6688 / 4040 },
+      crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.56, imageRatio: 6688 / 4040 }, // top of the window only; cut off at the header edge
       alt: "Yahoo Mail inbox with a 'Turn on message summaries?' banner previewing summarized emails",
     },
     heroMedia: {
@@ -445,7 +445,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 // than 100vw (which includes the scrollbar and caused sideways scroll).
                 left: "calc(-1 * var(--page-pad))",
                 right: "calc(-1 * var(--page-pad))",
-                background: "#6b6b6b",
+                background: "var(--backdrop)",
                 borderRadius: "0 0 46px 46px",
                 zIndex: 0,
               }}
@@ -459,7 +459,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 lineHeight: 1.05,
                 letterSpacing: "-0.02em",
                 textAlign: "center",
-                color: cs.heroImage ? "#fff" : undefined,
+                color: "var(--text)", // dark title: white would be too faint on the light gradient
                 marginBottom: cs.tagline ? "1.5rem" : (cs.navSections ? "1rem" : "3rem"),
               }}>
                 {cs.title}
@@ -525,14 +525,15 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
           {/* Final design, shown up front like Natalie Almosa's case study. */}
           {cs.heroImage && (
-            <div style={{ margin: cs.navSections ? undefined : "0 var(--page-pad) 4rem", paddingBottom: cs.navSections ? "2.5rem" : undefined }}>
+            // Wider than the text layout and cut off at the bottom of the header, like Natalie's.
+            <div className={cs.navSections ? "hero-media" : undefined} style={cs.navSections ? undefined : { margin: "0 var(--page-pad) 4rem" }}>
               <MediaFrame
                 src={cs.heroImage.src}
                 alt={cs.heroImage.alt}
                 crop={cs.heroImage.crop}
                 bare
                 kind="image"
-                style={{ borderRadius: 12 }}
+                style={{ borderRadius: "12px 12px 0 0" }}
               />
             </div>
           )}

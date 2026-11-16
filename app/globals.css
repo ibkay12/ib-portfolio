@@ -10,6 +10,8 @@
   /* One side margin for every page, so content doesn't jump between pages:
      the layout is 1100px wide, centred, with at least 1rem (2rem on desktop) each side. */
   --page-pad: max(1rem, calc((100vw - 1100px) / 2));
+  /* Soft purple-to-blue wash used behind the header and screenshots. */
+  --backdrop: linear-gradient(135deg, #ece6fb 0%, #e6ecfa 55%, #e2f0f7 100%);
 }
 
 * {
@@ -137,21 +139,8 @@ body {
   overflow-x: clip;
 }
 
-/* Case study images: in the wide layout they extend a little into the right
-   margin so they read bigger than the text column (up to 120px). */
-:root {
-  --cs-media-extra: 0px;
-}
+/* Case study images are the same width as the paragraphs (per IB). */
 
-@media (min-width: 900px) {
-  .cs-grid {
-    --cs-media-extra: clamp(0px, calc((100vw - 1100px) / 2 - 2rem), 120px);
-  }
-
-  .cs-grid main figure {
-    width: calc(100% + var(--cs-media-extra));
-  }
-}
 
 /* Visually hidden, still read by screen readers. */
 .sr-only {
@@ -253,7 +242,7 @@ body {
   display: block;
   /* Soft purple-to-blue wash behind screenshots, so zoomed-in screens have
      something to sit on (inspired by Natalie Almosa's painted backdrops). */
-  background: linear-gradient(135deg, #ece6fb 0%, #e6ecfa 55%, #e2f0f7 100%);
+  background: var(--backdrop);
   padding: 3.3% 3.3%;
   border-radius: 12px;
 }
@@ -269,4 +258,14 @@ body {
   overflow: hidden;
   border-radius: 10px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 6px 20px rgba(0, 0, 0, 0.045);
+}
+
+/* Header image: wider than the text layout (up to 1400px, 84px from the
+   window edge at most) and centred on the page. The header clips its bottom. */
+.hero-media {
+  position: relative;
+  width: min(1400px, calc(100vw - 2 * clamp(1rem, 6vw, 84px)));
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 0.5rem;
 }
