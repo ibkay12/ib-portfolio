@@ -453,7 +453,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 left: "calc(-1 * var(--page-pad))",
                 right: "calc(-1 * var(--page-pad))",
                 background: "var(--backdrop)",
-                borderRadius: "0 0 46px 46px",
                 zIndex: 0,
               }}
             />
