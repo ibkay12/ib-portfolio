@@ -187,7 +187,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     heroImage: {
       src: "/images/ai-summaries/hero.png",
       // Trims the heavy shadow baked into the PNG; the page adds a soft one.
-      crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.56, imageRatio: 6688 / 4040 }, // top of the window only; cut off at the header edge
+      crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.72, imageRatio: 6688 / 4040 }, // most of the window; cut off at the header edge
       alt: "Yahoo Mail inbox with a 'Turn on message summaries?' banner previewing summarized emails",
     },
     heroMedia: {
@@ -433,6 +433,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
 
           <div>
+          {/* With an intro, the title sits above the header, on the page background. */}
+          {cs.overview && (
+            <div className={cs.navSections ? "grid-breakout" : undefined}>
+              <h1 className="font-display" style={{ fontSize: "clamp(2.25rem, 5vw, 3.25rem)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--text)", textAlign: "center", padding: "3.5rem 0 2.5rem" }}>
+                {cs.title}
+              </h1>
+            </div>
+          )}
           {/* Case study header + hero image sit on a full-bleed gray background
               that's sized to match this container's natural content height,
               no JS measurement needed, the fill just fills its positioned parent. */}
@@ -457,7 +465,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               }}
             />
           )}
-          <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: "2.5rem 2.5rem 0" } : undefined}>
+          <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: cs.overview ? "4rem 2.5rem 0" : "2.5rem 2.5rem 0" } : undefined}>
           <header style={{ margin: cs.navSections ? undefined : "0 auto", padding: cs.navSections ? 0 : "4rem var(--page-pad) 3rem" }}>
               {/* With an intro, the title moves below the header (see #overview). */}
               {!cs.overview && <h1 className="font-display" style={{
@@ -560,9 +568,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <main style={{  margin: "0 auto", padding: cs.navSections ? "0 0 6rem" : "0 var(--page-pad) 6rem" }}>
         {cs.overview && (
           <section id="overview" aria-label="Introduction" style={{ paddingTop: "3.5rem", scrollMarginTop: "6rem" }}>
-            <h1 className="font-display" style={{ fontSize: "clamp(2.25rem, 5vw, 3.25rem)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--text)", marginBottom: "1.5rem" }}>
-              {cs.title}
-            </h1>
             <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
               {cs.overview.lead}
             </p>
