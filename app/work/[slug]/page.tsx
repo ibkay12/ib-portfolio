@@ -5,6 +5,7 @@ import { BeforeAfterSlider } from "../../components/BeforeAfterSlider";
 import { AnnotatedImage } from "../../components/AnnotatedImage";
 import { SectionNav } from "../../components/SectionNav";
 import { Logo } from "../../components/Logo";
+import { LoopingVideo } from "../../components/LoopingVideo";
 
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
@@ -168,6 +169,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview: {
       lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
+      video: {
+        src: "/videos/ai-summaries/summarize-prototype.mp4",
+        poster: "/videos/ai-summaries/summarize-prototype-poster.jpg",
+        label: "Prototype of the message read view: clicking Summarize in the message header shows a Summarizing state, then the summary appears.",
+        caption: "The prototype: Summarize waits in the message header until you ask, then the summary loads in place.",
+      },
       image: {
         src: "/images/ai-summaries/final-message-read.webp",
         // Trims the white margin and baked shadow; the page adds its own frame.
@@ -395,7 +402,7 @@ type CaseStudy = {
   intro?: string;
   /** Natalie Almosa-style intro under the header: a dark lead line, a gray
       paragraph about the role, then small label/value rows. */
-  overview?: { lead: string; body: string; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop } };
+  overview?: { lead: string; body: string; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop }; video?: { src: string; poster: string; label: string; caption?: string } };
   navSections?: { id: string; label: string }[];
   sections: Section[];
 };
@@ -415,7 +422,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          borderBottom: "1px solid var(--border)",
         }}>
           <Logo />
           {!cs.navSections && (
@@ -574,7 +580,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p style={{ fontSize: 16, lineHeight: 1.5, color: "#6e6e6e", marginTop: 8 }}>
               {cs.overview.body}
             </p>
-            {cs.overview.image && (
+            {cs.overview.video ? (
+              <figure style={{ marginTop: "2rem", marginBottom: 0 }}>
+                <span className="media-frame" style={{ borderRadius: 12 }}>
+                  <span className="media-frame-screen">
+                    <LoopingVideo src={cs.overview.video.src} poster={cs.overview.video.poster} label={cs.overview.video.label} />
+                  </span>
+                </span>
+                {cs.overview.video.caption && (
+                  <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{cs.overview.video.caption}</figcaption>
+                )}
+              </figure>
+            ) : cs.overview.image && (
               <figure style={{ marginTop: "2rem", marginBottom: 0 }}>
                 <MediaFrame src={cs.overview.image.src} alt={cs.overview.image.alt} crop={cs.overview.image.crop} kind="image" style={{ borderRadius: 12 }} />
                 {cs.overview.image.caption && (

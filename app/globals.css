@@ -276,3 +276,30 @@ body {
   border-bottom-right-radius: 0;
   box-shadow: none;
 }
+
+/* Pause/play for looping clips: 44x44 target, white on near-black (~17:1). */
+.video-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.82);
+  color: #fff;
+  cursor: pointer;
+}
+
+.video-toggle:hover {
+  background: rgba(20, 20, 20, 0.95);
+}
+
+.video-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
