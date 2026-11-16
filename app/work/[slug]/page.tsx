@@ -168,10 +168,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview: {
       lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
-      meta: [
-        { label: "Role", value: "Lead Product Designer" },
-        { label: "Platforms", value: "Web, iOS, Android" },
-      ],
     },
     navSections: [
       { id: "overview", label: "Introduction" },
