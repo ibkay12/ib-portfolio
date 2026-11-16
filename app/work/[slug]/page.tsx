@@ -459,7 +459,8 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           )}
           <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: "2.5rem 2.5rem 0" } : undefined}>
           <header style={{ margin: cs.navSections ? undefined : "0 auto", padding: cs.navSections ? 0 : "4rem var(--page-pad) 3rem" }}>
-              <h1 className="font-display" style={{
+              {/* With an intro, the title moves below the header (see #overview). */}
+              {!cs.overview && <h1 className="font-display" style={{
                 fontSize: "clamp(2.5rem, 6vw, 3.75rem)",
                 fontWeight: 400,
                 lineHeight: 1.05,
@@ -469,7 +470,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 marginBottom: cs.tagline ? "1.5rem" : (cs.navSections ? "1rem" : "3rem"),
               }}>
                 {cs.title}
-              </h1>
+              </h1>}
 
             {cs.tagline && (
               <p style={{ fontSize: "1.1rem", lineHeight: 1.5, fontWeight: 400, color: cs.heroImage ? "#fff" : "var(--text)", maxWidth: 640, marginBottom: "3rem" }}>
@@ -559,6 +560,9 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <main style={{  margin: "0 auto", padding: cs.navSections ? "0 0 6rem" : "0 var(--page-pad) 6rem" }}>
         {cs.overview && (
           <section id="overview" aria-label="Introduction" style={{ paddingTop: "3.5rem", scrollMarginTop: "6rem" }}>
+            <h1 className="font-display" style={{ fontSize: "clamp(2.25rem, 5vw, 3.25rem)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--text)", marginBottom: "1.5rem" }}>
+              {cs.title}
+            </h1>
             <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
               {cs.overview.lead}
             </p>
