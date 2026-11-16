@@ -163,7 +163,17 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     timeline: "2025",
     tags: ["AI", "Mail Intelligence", "Growth"],
     stats: [],
+    // DRAFT copy, written from the case study and resume. Add team names if you want a Team row.
+    overview: {
+      lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
+      body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
+      meta: [
+        { label: "Role", value: "Lead Product Designer" },
+        { label: "Platforms", value: "Web, iOS, Android" },
+      ],
+    },
     navSections: [
+      { id: "overview", label: "Introduction" },
       { id: "why-this-needed-to-change", label: "The Problem" },
       { id: "making-the-opt-in-work", label: "Design Decisions" },
       { id: "same-idea-every-surface", label: "The Solution" },
@@ -383,6 +393,9 @@ type CaseStudy = {
     caption?: string;
   };
   intro?: string;
+  /** Natalie Almosa-style intro under the header: a dark lead line, a gray
+      paragraph about the role, then small label/value rows. */
+  overview?: { lead: string; body: string; meta?: { label: string; value: string }[] };
   navSections?: { id: string; label: string }[];
   sections: Section[];
 };
@@ -542,6 +555,26 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
 
       {/* Case study body */}
       <main style={{  margin: "0 auto", padding: cs.navSections ? "0 0 6rem" : "0 var(--page-pad) 6rem" }}>
+        {cs.overview && (
+          <section id="overview" aria-label="Introduction" style={{ paddingTop: "3.5rem", scrollMarginTop: "6rem" }}>
+            <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
+              {cs.overview.lead}
+            </p>
+            <p style={{ fontSize: 16, lineHeight: 1.5, color: "#6e6e6e", marginTop: 8 }}>
+              {cs.overview.body}
+            </p>
+            {cs.overview.meta && (
+              <dl style={{ marginTop: "2.5rem", display: "grid", gridTemplateColumns: "140px 1fr", rowGap: 6, fontSize: 14, lineHeight: 1.4 }}>
+                {cs.overview.meta.map(m => (
+                  <div key={m.label} style={{ display: "contents" }}>
+                    <dt style={{ color: "#6e6e6e" }}>{m.label}</dt>
+                    <dd style={{ color: "var(--text)", margin: 0 }}>{m.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </section>
+        )}
         {cs.sections.map((section, i) => (
           <section key={i} id={section.id} style={{
             padding: "2.75rem 0",
