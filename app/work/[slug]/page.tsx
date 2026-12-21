@@ -277,7 +277,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           {
             type: "image",
             src: "/images/ai-summaries/right-pane-preview.png",
-            crop: { x: 0.0525, y: 0.0792, w: 0.894, h: 0.832, imageRatio: 1513 / 1010 },
+            crop: { x: 0.0542, y: 0.0693, w: 0.8916, h: 0.8376, imageRatio: 1513 / 1010 },
             alt: "Right pane preview at a narrow width: Summarize and Add to calendar sit under the sender, with Visit site wrapped to a second row",
             caption: "Same buttons, different layout. Grouping stays intact.",
           },
@@ -304,7 +304,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           {
             type: "image",
             src: "/images/ai-summaries/solution-web-inbox.png",
-            crop: { x: 0.0478, y: 0.0792, w: 0.9043, h: 0.832, imageRatio: 1672 / 1010 },
+            crop: { x: 0.049, y: 0.0693, w: 0.9019, h: 0.8376, imageRatio: 1672 / 1010 },
             alt: "Web inbox with summaries off: each row shows the subject and the sender's own preview text again",
             caption: "Web inbox: summaries off by default, standard snippets restored.",
           },
