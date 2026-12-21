@@ -256,6 +256,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
               { src: "/images/onboarding/final-notifications.png", crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 }, alt: "Final onboarding step 'Set notification preferences' with a desktop notifications toggle", label: "Notifications" },
               { src: "/images/onboarding/final-welcome.png", crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 }, alt: "Final onboarding screen 'Welcome to Yahoo Mail: your new inbox is ready'", label: "Welcome" },
             ],
+            stack: true, // one screen per row (per IB)
             caption: "The final personalization flow, shown right after sign-up.",
           },
           {
