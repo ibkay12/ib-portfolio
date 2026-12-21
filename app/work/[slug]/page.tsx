@@ -142,24 +142,130 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
   "new-user-onboarding": {
-    // Hidden until the case study is finished. Delete this line to publish it.
-    draft: true,
+    // Source: IB's 2023 write-up on the old Webflow site. Numbers (+10% CTR,
+    // 27% completion) come from there. The resume's "2x completion, 10x
+    // opt-ins" may be a later round; reconcile before quoting both.
     title: "New User Onboarding",
-    description: "Designing a first-run experience for Yahoo Mail that increases activation and long-term retention.",
-    role: "Lead Product Designer",
-    timeline: "2024",
+    // Empty, like AI Summaries: the intro's MY ROLE / THE PROBLEM replace the old header summary.
+    description: "",
+    role: "Product Designer",
+    timeline: "2023",
     tags: ["Growth", "Onboarding", "Experiment"],
     stats: [],
+    heroImage: {
+      src: "/images/onboarding/hero.png",
+      crop: { x: 0.2188, y: 0.1068, w: 0.5613, h: 0.745, imageRatio: 2400 / 1086 },
+      alt: "Yahoo Mail onboarding screen titled 'Personalize your inbox' with an illustration of a person adjusting sliders",
+    },
+    overview: {
+      body: "",
+      columns: [
+        { label: "My Role", text: "Product designer leading the experience, with a content designer, an illustrator, a PM and engineers across platforms. March to August 2023." },
+        { label: "The Problem", text: "New users landed in an empty inbox with an outdated onboarding almost nobody engaged with, so many never found a reason to come back." },
+      ],
+    },
+    navSections: [
+      { id: "overview", label: "Introduction" },
+      { id: "what-brings-people-back", label: "Discovery" },
+      { id: "two-ways-in", label: "Design Decisions" },
+      { id: "the-incentive-nobody-wanted", label: "Testing" },
+      { id: "results", label: "Results" },
+      { id: "reflection", label: "Reflection" },
+    ],
     sections: [
       {
-        number: "01",
-        title: "Context",
-        body: "Yahoo Mail has tens of millions of users. Even a small improvement in new user activation compounds significantly at scale. Onboarding is a growth lever not just a UX nicety.",
+        title: "",
+        id: "why-this-needed-to-change",
+        content: [
+          {
+            type: "text",
+            body: "Yahoo Mail's onboarding for new accounts hadn't been touched in years, and engagement with it was very low. That gap mattered: if a new user didn't see value in their first few days, they rarely came back. The goal was to raise engagement and retention by making it easier for people to unlock value from their inbox right away.",
+          },
+        ],
       },
       {
-        number: "02",
-        title: "The Problem",
-        body: "New users weren't discovering key features in their first session. Drop-off was significant before users reached the moments that make Mail sticky. They'd sign up, open the inbox, and leave without understanding what made Yahoo Mail different.",
+        title: "What Brings People Back",
+        id: "what-brings-people-back",
+        content: [
+          {
+            type: "text",
+            body: "We started with a competitive analysis of other onboarding flows to see where ours fell short. Then we looked at which early actions predicted retention. People who received new email in their first week were far more likely to return, and two actions drove that: adding another email account and importing contacts. Turning on notifications made sure they didn't miss those emails, and research told us personalization was its own driver of retention.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/opportunities.png",
+            alt: "Three opportunity areas: value proposition, personalization, and the blank slate, each with how-might-we questions and ideas",
+            caption: "Three opportunities: show what makes the inbox different, let people make it theirs, and get content into a blank inbox.",
+          },
+        ],
+      },
+      {
+        title: "Two Ways In",
+        id: "two-ways-in",
+        content: [
+          {
+            type: "text",
+            body: "That pointed to two pieces. A one-time personalization flow right after sign-up, so the inbox feels like yours from the first screen. And a sticky onboarding card in the inbox with the tasks that predict retention, so people can finish setup on their own time.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/v1-personalization.png",
+            alt: "First version of the personalization flow: appearance and color, layout and text size, notification preferences, then a welcome screen",
+            caption: "The first one-time personalization flow.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/v1-incentive.png",
+            alt: "Early sticky onboarding card offering three months of Yahoo Mail Plus ad-free for completing four setup tasks",
+            caption: "The first sticky card, built around an ad-free incentive.",
+          },
+        ],
+      },
+      {
+        title: "The Incentive Nobody Wanted",
+        id: "the-incentive-nobody-wanted",
+        content: [
+          {
+            type: "text",
+            body: "We tested mid-fidelity prototypes in unmoderated sessions. People liked both pieces: personalization felt like a nice-to-have, but a quick and easy one, and engagement depended on why they'd made the account. The team's bet on an ad-free reward didn't land, though. Nobody found three months without ads worth finishing every step for.",
+          },
+          {
+            type: "text",
+            body: "So I refocused the experience on what personalization does for you instead of what you get for finishing. I worked with our content designer to reframe the copy, and brought the visuals closer to the inbox so it felt like part of the product, modernizing a few design system pieces without breaking from it.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/final-flow.png",
+            alt: "Final personalization flow: personalize your inbox, create your look, style your inbox, notification preferences, and a welcome screen",
+            caption: "The final personalization flow.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/sticky-onboarding.png",
+            alt: "Yahoo Mail inbox with a 'Welcome to your inbox' card listing four setup steps: choose your look, turn on notifications, sync your contacts, add another account",
+            caption: "The sticky card in the inbox: four steps, and you can finish later.",
+          },
+        ],
+      },
+      {
+        title: "10% More Clicks, 27% Completion",
+        id: "results",
+        content: [
+          {
+            type: "text",
+            body: "We A/B tested where personalization should appear, right after sign-up or after landing in the inbox, and tested the sticky card separately. Showing it before the inbox won, and that's what shipped. Onboarding click-through rose 10%, and 27% of new users completed it.",
+          },
+        ],
+      },
+      {
+        title: "Moving Fast Without Cutting Corners",
+        id: "reflection",
+        content: [
+          {
+            type: "text",
+            body: "This was the first larger initiative I led, on a two-month growth timeline: one month to design, one to build. Engineering limits surfaced along the way, and the scope kept shifting with what we learned. It taught me to work at the speed growth design needs without letting quality slip.",
+          },
+        ],
       },
     ],
   },

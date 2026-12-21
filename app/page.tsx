@@ -35,6 +35,13 @@ const WORK = [
     tags: ["Systems", "Navigation", "Experiment"],
     year: "2023",
   },
+  {
+    slug: "new-user-onboarding",
+    title: "New User Onboarding",
+    description: "Redesigning Yahoo Mail's first-run experience so new users set up an inbox worth coming back to.",
+    tags: ["Growth", "Onboarding", "Experiment"],
+    year: "2023",
+  },
 ];
 
 function Ticker() {
