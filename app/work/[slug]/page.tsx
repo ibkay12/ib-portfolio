@@ -173,13 +173,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
       // Natalie Almosa-style two-column row under the lead line.
       columns: [
-        { label: "My role", text: "Lead product designer, end to end: from the first placement explorations to a motion prototype I built in Claude Code. Shipped on web, iOS and Android in 2025." },
-        { label: "The problem", text: "AI summaries were on by default for 48 million daily users. Nobody asked for them, they were sometimes wrong, and they were expensive to run." },
+        { label: "My Role", text: "Lead product designer, end to end: from the first placement explorations to a motion prototype I built in Claude Code. Shipped on web, iOS and Android in 2025." },
+        { label: "The Problem", text: "AI summaries were on by default for 48 million daily users. Nobody asked for them, they were sometimes wrong, and they were expensive to run." },
       ],
     },
     navSections: [
       { id: "overview", label: "Introduction" },
-      { id: "why-this-needed-to-change", label: "The Problem" },
       { id: "making-the-opt-in-work", label: "Design Decisions" },
       { id: "same-idea-every-surface", label: "The Solution" },
       { id: "results", label: "Results" },
@@ -211,7 +210,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     },
     sections: [
       {
-        title: "On by Default, Asked for by No One",
+        // Part of the Introduction (merged per IB): no heading, not in the side menu.
+        title: "",
         id: "why-this-needed-to-change",
         content: [
           {
@@ -329,11 +329,18 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             size: "phone",
             images: [
               {
+                src: "/images/ai-summaries/onboarding-mobile.png",
+                alt: "Mobile onboarding bottom sheet asking to turn on message summaries, with a live preview of a summarized email",
+              },
+              {
                 src: "/images/ai-summaries/solution-mobile-message-read.png",
                 alt: "Mobile message read with a Summarize button under the subject line",
+                // Match the phone's own rounded corners (clipped at ≈49px on a 402×874 export, just inside the ≈42px curve) so the
+                // dark Figma canvas outside them doesn't show.
+                radius: "12.2% / 5.6%",
               },
             ],
-            caption: "On mobile: Summarize sits under the subject line, on demand.",
+            caption: "On mobile: the opt-in becomes a bottom sheet, and Summarize stays on demand.",
           },
         ],
       },
@@ -383,7 +390,7 @@ type ContentBlock =
       size?: "phone";
       /** One per row instead of side by side. */
       stack?: boolean;
-      images: { src: string; alt: string; label?: string; placeholder?: boolean; crop?: Crop }[];
+      images: { src: string; alt: string; label?: string; placeholder?: boolean; crop?: Crop; radius?: string }[];
       caption?: string;
     }
   | { type: "subheading"; text: string; id?: string }
@@ -717,7 +724,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     <div className={block.stack ? "media-frame media-group" : undefined} style={{ display: "grid", gridTemplateColumns: block.stack ? "minmax(0, 1fr)" : `repeat(${block.images.length}, minmax(0, ${block.size === "phone" ? "300px" : "1fr"}))`, justifyContent: "center", gap: block.size === "phone" || block.stack ? "1.5rem" : "0.75rem" }}>
                       {block.images.map((img, k) => (
                         <div key={k}>
-                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} crop={img.crop} bare={block.stack} kind="image" style={{ borderRadius: 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
+                          <MediaFrame src={img.src} alt={img.alt} placeholder={img.placeholder} crop={img.crop} bare={block.stack} kind="image" style={{ borderRadius: img.radius ?? 12, ...(img.placeholder && block.size === "phone" ? { aspectRatio: "9 / 19.5" } : {}) }} />
                           {img.label && (
                             <p style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.4rem", textAlign: "center" }}>{img.label}</p>
                           )}
