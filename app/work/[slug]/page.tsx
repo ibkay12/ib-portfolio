@@ -7,6 +7,7 @@ import { SectionNav } from "../../components/SectionNav";
 import { Logo } from "../../components/Logo";
 import { LoopingVideo } from "../../components/LoopingVideo";
 import { RiveAnimation } from "../../components/RiveAnimation";
+import { LottieAnimation } from "../../components/LottieAnimation";
 
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
@@ -287,10 +288,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             body: "Users had just had summaries turned off, so \"Turn on message summaries?\" needed to show, not tell. The onboarding card animates through a real email instead, subject line into a shimmer transition into the summary, prototyped in Claude Code before engineering started so we could test the motion early.",
           },
           {
-            type: "rive",
-            src: "/rive/ai-summaries-onboarding.riv",
-            label: "Onboarding animation: a real email's subject line shimmers and turns into its AI summary.",
-            caption: "The onboarding motion: a real subject line shimmers into its summary.",
+            type: "lottie",
+            src: "/lottie/ai-summaries-web.json",
+            ratio: "1100 / 264",
+            label: "Web onboarding animation: a real email's subject line shimmers and turns into its AI summary.",
+            caption: "The onboarding motion on web: a real subject line shimmers into its summary.",
           },
         ],
       },
@@ -331,6 +333,13 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             ],
             caption: "On mobile: the opt-in becomes a bottom sheet, and Summarize stays on demand.",
           },
+          {
+            type: "rive",
+            src: "/rive/ai-summaries-onboarding.riv",
+            label: "Mobile onboarding animation: a real email's subject line shimmers and turns into its AI summary.",
+            maxWidth: 440, // phone-sheet width, so the card isn't blown up
+            caption: "The same motion on mobile, inside the bottom sheet.",
+          },
         ],
       },
       {
@@ -363,7 +372,8 @@ type ContentBlock =
   | { type: "text"; body: string | { text: string; highlight?: string }[] }
   | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean; crop?: Crop; bleed?: boolean }
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
-  | { type: "rive"; src: string; label: string; caption?: string; stateMachine?: string; artboard?: string }
+  | { type: "rive"; src: string; label: string; caption?: string; stateMachine?: string; artboard?: string; maxWidth?: number }
+  | { type: "lottie"; src: string; label: string; ratio: string; caption?: string }
   | {
       type: "image-row";
       /** "phone" caps each image at 300px so portrait screens don't get huge. */
@@ -699,8 +709,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     )}
                   </figure>
                 );
-                if (block.type === "rive") return (
+                if (block.type === "lottie") return (
                   <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
+                    <span className="media-frame" style={{ borderRadius: 12 }}>
+                      <span className="media-frame-screen">
+                        <LottieAnimation src={block.src} label={block.label} ratio={block.ratio} />
+                      </span>
+                    </span>
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+                if (block.type === "rive") return (
+                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0, maxWidth: block.maxWidth, marginLeft: block.maxWidth ? "auto" : undefined, marginRight: block.maxWidth ? "auto" : undefined }}>
                     <span className="media-frame" style={{ borderRadius: 12 }}>
                       <span className="media-frame-screen">
                         <RiveAnimation src={block.src} label={block.label} stateMachine={block.stateMachine} artboard={block.artboard} />
