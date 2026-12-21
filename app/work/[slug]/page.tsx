@@ -10,7 +10,6 @@ import { AnnotatedImage } from "../../components/AnnotatedImage";
 import { SectionNav } from "../../components/SectionNav";
 import { Logo } from "../../components/Logo";
 import { LoopingVideo } from "../../components/LoopingVideo";
-import { RiveAnimation } from "../../components/RiveAnimation";
 import { LottieAnimation, type LottieOverlay } from "../../components/LottieAnimation";
 
 // Case study data swap these out with real content as you write
@@ -188,28 +187,15 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       { id: "the-detail-i-keep-coming-back-to", label: "Reflection" },
     ],
     heroImage: {
-      src: "/images/ai-summaries/hero.png",
+      // Fallback still (the header shows the video below).
+      src: "/videos/ai-summaries/summarize-prototype-poster.jpg",
+      alt: "Prototype of the message read view with Summarize in the message header",
       // The header plays the prototype recording instead of a still.
       video: {
         src: "/videos/ai-summaries/summarize-prototype.mp4",
         poster: "/videos/ai-summaries/summarize-prototype-poster.jpg",
         label: "Prototype of the message read view: clicking Summarize in the message header shows a Summarizing state, then the summary appears.",
       },
-      // Trims the heavy shadow baked into the PNG; the page adds a soft one.
-      crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.72, imageRatio: 6688 / 4040 }, // most of the window; cut off at the header edge
-      alt: "Yahoo Mail inbox with a 'Turn on message summaries?' banner previewing summarized emails",
-    },
-    heroMedia: {
-      before: {
-        src: "/images/ai-summaries/context.png",
-        alt: "Before: AI summaries on by default across the inbox and message read",
-      },
-      after: {
-        src: "/images/ai-summaries/solution-web-message-read.png",
-        alt: "After: standard subject lines restored, summaries available on demand",
-        placeholder: true,
-      },
-      caption: "Drag to compare: AI on by default (before) vs. user-consented AI (after).",
     },
     sections: [
       {
@@ -286,7 +272,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           },
           {
             type: "text",
-            body: "Users had just had summaries turned off, so \"Turn on message summaries?\" needed to show, not tell. The onboarding card animates through a real email instead, subject line into a shimmer transition into the summary, prototyped in Claude Code before engineering started so we could test the motion early.",
+            body: "Users had just had summaries turned off, so \"Turn on message summaries?\" needed to show, not tell. The onboarding card animates through a real email instead, subject line into a shimmer transition into the summary, so people see what they'd get before they choose it.",
           },
           {
             type: "image-lottie",
@@ -378,7 +364,6 @@ type ContentBlock =
   | { type: "text"; body: string | { text: string; highlight?: string }[] }
   | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean; crop?: Crop; bleed?: boolean }
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
-  | { type: "rive"; src: string; label: string; caption?: string; stateMachine?: string; artboard?: string; maxWidth?: number }
   | { type: "lottie"; src: string; label: string; ratio: string; caption?: string }
   | {
       type: "image-lottie";
@@ -427,11 +412,6 @@ type CaseStudy = {
   summary?: Summary;
   tagline?: string;
   heroImage?: { src: string; alt: string; crop?: Crop; video?: { src: string; poster: string; label: string } };
-  heroMedia?: {
-    before: { src: string; alt: string; placeholder?: boolean };
-    after: { src: string; alt: string; placeholder?: boolean };
-    caption?: string;
-  };
   intro?: string;
   /** Natalie Almosa-style intro under the header: a dark lead line, a gray
       paragraph about the role, then small label/value rows. */
@@ -758,18 +738,6 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     <span className="media-frame" style={{ borderRadius: 12 }}>
                       <span className="media-frame-screen">
                         <LottieAnimation src={block.src} label={block.label} ratio={block.ratio} />
-                      </span>
-                    </span>
-                    {block.caption && (
-                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
-                    )}
-                  </figure>
-                );
-                if (block.type === "rive") return (
-                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0, maxWidth: block.maxWidth, marginLeft: block.maxWidth ? "auto" : undefined, marginRight: block.maxWidth ? "auto" : undefined }}>
-                    <span className="media-frame" style={{ borderRadius: 12 }}>
-                      <span className="media-frame-screen">
-                        <RiveAnimation src={block.src} label={block.label} stateMachine={block.stateMachine} artboard={block.artboard} />
                       </span>
                     </span>
                     {block.caption && (
