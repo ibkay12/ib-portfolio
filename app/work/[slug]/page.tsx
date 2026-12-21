@@ -612,7 +612,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       {/* Case study body */}
       <main style={{  margin: "0 auto", padding: cs.navSections ? "0 0 6rem" : "0 var(--page-pad) 6rem" }}>
         {cs.overview && (
-          <section id="overview" aria-label="Introduction" style={{ paddingTop: "3.5rem", scrollMarginTop: "6rem" }}>
+          <section id="overview" aria-label="Introduction" style={{ paddingTop: "2.5rem", scrollMarginTop: "6rem" }}>
             {cs.overview.lead && (
               <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
                 {cs.overview.lead}
@@ -665,7 +665,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         )}
         {cs.sections.map((section, i) => (
           <section key={i} id={section.id} style={{
-            padding: "2.75rem 0",
+            padding: "1.75rem 0", // 56px between sections (was 88px)
             scrollMarginTop: "6rem",
           }}>
             {section.number && (
@@ -702,7 +702,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                     color: "var(--muted)",
                     maxWidth: "100%",
                     // Breathing room between a paragraph and whatever came before it.
-                    marginTop: j === 0 ? 0 : "2rem",
+                    marginTop: j === 0 ? 0 : "1.75rem",
                   }}>
                     {Array.isArray(block.body)
                       ? block.body.map((seg, k) =>
