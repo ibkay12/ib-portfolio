@@ -331,6 +331,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
               {
                 src: "/images/ai-summaries/onboarding-mobile.png",
                 alt: "Mobile onboarding bottom sheet asking to turn on message summaries, with a live preview of a summarized email",
+                radius: "12.2% / 5.6%", // same phone corner shape as the message read next to it
               },
               {
                 src: "/images/ai-summaries/solution-mobile-message-read.png",
@@ -616,7 +617,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               <div className="overview-columns">
                 {cs.overview.columns.map(c => (
                   <div key={c.label}>
-                    <h2 style={{ fontSize: 14, fontWeight: 400, color: "#6e6e6e", marginBottom: 6 }}>{c.label}</h2>
+                    <h2 style={{ fontSize: 13, fontWeight: 400, color: "#6e6e6e", marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>{c.label}</h2>
                     <p style={{ fontSize: 16, lineHeight: 1.5, color: "var(--text)" }}>{c.text}</p>
                   </div>
                 ))}
