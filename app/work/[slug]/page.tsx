@@ -169,6 +169,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       { id: "what-brings-people-back", label: "Discovery" },
       { id: "two-ways-in", label: "Design Decisions" },
       { id: "the-incentive-nobody-wanted", label: "Testing" },
+      { id: "leading-with-personalization", label: "Iterations" },
       { id: "results", label: "Results" },
       { id: "reflection", label: "Reflection" },
     ],
@@ -245,6 +246,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             type: "text",
             body: "Participants responded well to both the one-time flow and the sticky tasks. The top feedback was that personalization was still a nice-to-have, but a quick and easy way to make the inbox theirs. How engaged people were depended a lot on why they'd created the account. The incentive didn't work, though: participants didn't find the benefit worth completing every step for.",
           },
+        ],
+      },
+      {
+        title: "Leading With Personalization",
+        id: "leading-with-personalization",
+        content: [
           {
             type: "text",
             body: "We took those findings and redesigned the experience to focus on the benefits of personalization instead. I worked with a content designer to better frame the copy in the flow, and iterated on the visuals so they felt like part of the inbox. That meant modernizing some elements of our design system without making the experience feel drastically different from what people knew.",
@@ -265,6 +272,36 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 },
             alt: "Yahoo Mail inbox with a 'Welcome to your inbox' card listing four setup steps: choose your look, turn on notifications, sync your contacts, add another account",
             caption: "The sticky card in the inbox: four steps, and you can finish later.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/final-flow.png",
+            alt: "Final personalization flow on a spec board: personalize your inbox, create your look, style your inbox with list, right or bottom layout and large text size, notification preferences, and the welcome screen",
+            caption: "The full personalization flow, including layout and large text size.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/specs-steps.png",
+            alt: "Specs for each sticky task: create your look, style your inbox, import contacts from Yahoo, Gmail, Outlook or AOL, add a mailbox, browser-specific help when notifications are blocked in Chrome, Safari and Firefox, and preview thumbnails",
+            caption: "Specs for every task: import contacts, add a mailbox, and help when notifications are blocked in each browser.",
+          },
+          {
+            type: "image",
+            src: "/images/onboarding/specs-sticky.png",
+            alt: "Sticky onboarding card specs: banner variants at different widths, dark mode, a collapsed 'Continue setting up your inbox' bar, step states for default, hover and completed, and the icon set",
+            caption: "Sticky card specs: responsive widths, dark mode, the collapsed state, step states and icons.",
+          },
+          {
+            type: "youtube",
+            id: "TZLQxz_KJRs",
+            title: "Prototype: New User Onboarding",
+            caption: "Prototype walkthrough of the personalization flow.",
+          },
+          {
+            type: "youtube",
+            id: "vOJ8n_t7s4Y",
+            title: "Prototype: New User Onboarding (Sticky)",
+            caption: "Prototype walkthrough of the sticky onboarding card.",
           },
         ],
       },
@@ -291,8 +328,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             body: "This was the first larger initiative I led independently, working with several cross-functional partners. It taught me to embrace the speed of growth design without compromising on quality. A few things shaped that.",
           },
           {
-            type: "text",
-            body: "Time constraints: as a growth initiative, the project needed fast iteration and implementation. Two months, one for design and one for development, meant prioritizing carefully. Engineering limitations: as we went, some design features turned out to be hard to build, and close collaboration with engineering kept the experience intact while working within those limits. An iterative process: the scope kept evolving with user feedback, technical constraints and strategy, which took flexibility and adapting to changing priorities.",
+            type: "list",
+            items: [
+              { lead: "Time constraints:", text: "As a growth initiative, the project needed rapid design iteration and implementation. A two-month timeline, one month for design and one for development, meant managing the project efficiently and prioritizing tasks." },
+              { lead: "Engineering limitations:", text: "As the project progressed, engineering limitations emerged that affected whether some design features were feasible. Close collaboration between design and engineering kept the user experience intact while working within those constraints." },
+              { lead: "Iterative process:", text: "The scope evolved over time based on user feedback, technical constraints and strategic considerations, which took flexibility and adaptability as requirements and priorities changed." },
+            ],
           },
         ],
       },
@@ -500,6 +541,8 @@ type ContentBlock =
   | { type: "image"; src: string; alt: string; caption?: string; placeholder?: boolean; crop?: Crop; bleed?: boolean }
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
   | { type: "lottie"; src: string; label: string; ratio: string; caption?: string }
+  | { type: "youtube"; id: string; title: string; caption?: string }
+  | { type: "list"; items: { lead?: string; text: string }[] }
   | {
       type: "image-lottie";
       src: string;
@@ -856,6 +899,34 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}
                   </figure>
+                );
+                if (block.type === "youtube") return (
+                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
+                    <span className="media-frame-screen" style={{ display: "block", aspectRatio: "16 / 9" }}>
+                      {/* Privacy-enhanced embed: no YouTube cookies until the viewer presses play. */}
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${block.id}?rel=0`}
+                        title={block.title}
+                        loading="lazy"
+                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        style={{ width: "100%", height: "100%", border: 0, display: "block" }}
+                      />
+                    </span>
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+                if (block.type === "list") return (
+                  <ul key={j} style={{ marginTop: j === 0 ? 0 : "1rem", paddingLeft: "1.25rem", listStyle: "disc", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+                    {block.items.map((it, k) => (
+                      <li key={k} style={{ fontSize: 16, lineHeight: 1.6, color: "var(--muted)" }}>
+                        {it.lead && <strong style={{ fontWeight: 700, color: "var(--text)" }}>{it.lead} </strong>}
+                        {it.text}
+                      </li>
+                    ))}
+                  </ul>
                 );
                 if (block.type === "image-lottie") return (
                   <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
