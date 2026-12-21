@@ -244,16 +244,15 @@ body {
    shadow baked into the full-size mockup images. */
 .media-frame {
   display: block;
-  /* Soft purple-to-blue wash behind screenshots, so zoomed-in screens have
-     something to sit on (inspired by Natalie Almosa's painted backdrops). */
-  background: var(--backdrop);
-  padding: 3.3% 3.3%;
+  /* No backdrop behind screenshots (per IB): screens sit on the page with a soft shadow. */
+  background: none;
+  padding: 0;
   border-radius: 12px;
 }
 
 /* Several screenshots sharing one white panel. */
 .media-group {
-  padding: 2rem 3.3%;
+  padding: 0;
 }
 
 .media-frame-screen {
@@ -310,10 +309,9 @@ body {
 
 /* Screenshot that runs off the panel's right and bottom edges (like Natalie Almosa's). */
 .media-frame--bleed {
-  padding: 6% 0 0 6%;
-  overflow: hidden;
+  padding: 0;
 }
 
 .media-frame--bleed .media-frame-screen {
-  border-radius: 10px 0 0 0;
+  border-radius: 10px;
 }
