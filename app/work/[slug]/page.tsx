@@ -160,8 +160,8 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview: {
       body: "",
       columns: [
-        { label: "My Role", text: "Product designer leading the experience, with a content designer, an illustrator, a PM and engineers across platforms. March to August 2023." },
-        { label: "The Problem", text: "New users landed in an empty inbox with an outdated onboarding almost nobody engaged with, so many never found a reason to come back." },
+        { label: "My Role", text: "Designed the experience with guidance from lead designers, alongside a content designer, an illustrator, a product manager and engineers across platforms. March to August 2023, in Figma." },
+        { label: "The Problem", text: "Yahoo Mail's onboarding for new users was outdated and ineffective, with very low engagement, which pointed to a disconnect between the onboarding and what users actually needed." },
       ],
     },
     navSections: [
@@ -179,7 +179,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "Yahoo Mail's onboarding for new accounts hadn't been touched in years, and engagement with it was very low. That gap mattered: if a new user didn't see value in their first few days, they rarely came back. The goal was to raise engagement and retention by making it easier for people to unlock value from their inbox right away.",
+            body: "This project set out to redesign the onboarding experience for new Yahoo Mail users. The goal was to increase engagement and retention by making it easier for people to unlock value from their inbox. At the time, the existing onboarding was outdated and almost nobody engaged with it. That lack of engagement pointed to a disconnect between the onboarding and what users needed, and it was likely holding them back from getting the most out of the product.",
           },
         ],
       },
@@ -189,13 +189,21 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "We started with a competitive analysis of other onboarding flows to see where ours fell short. Then we looked at which early actions predicted retention. People who received new email in their first week were far more likely to return, and two actions drove that: adding another email account and importing contacts. Turning on notifications made sure they didn't miss those emails, and research told us personalization was its own driver of retention.",
+            body: "We started with a thorough competitive analysis to inform the redesign. We looked at how other platforms onboard new users, where our experience was lacking, and what best practices we could learn from. The goal at this stage was to understand what was missing from our own experience and set a baseline for what our experiment needed to achieve. That gave us the data to shape the design requirements.",
           },
           {
             type: "image",
             src: "/images/onboarding/opportunities.png",
             alt: "Three opportunity areas: value proposition, personalization, and the blank slate, each with how-might-we questions and ideas",
             caption: "Three opportunities: show what makes the inbox different, let people make it theirs, and get content into a blank inbox.",
+          },
+          {
+            type: "text",
+            body: "From that research, we knew the new onboarding had to solve two problems to feel valuable: help people quickly personalize their inbox, and convince them to do the key tasks that would set them up to use their new email well.",
+          },
+          {
+            type: "text",
+            body: "For the second problem, we looked at which tasks correlated with retention. People were much more likely to come back if they received new emails in their first week, and two actions drove that: adding another email account and importing contacts. Turning on notifications made sure they didn't miss those emails. And we knew from anecdotal research that personalization is an important driver of retention on its own.",
           },
         ],
       },
@@ -205,7 +213,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "That pointed to two pieces. A one-time personalization flow right after sign-up, so the inbox feels like yours from the first screen. And a sticky onboarding card in the inbox with the tasks that predict retention, so people can finish setup on their own time.",
+            body: "Those insights led to two major design decisions: a one-time personalization flow when someone first signs up, and a sticky onboarding card in the inbox with the core tasks that drive retention, so people can finish setting up on their own time.",
           },
           {
             type: "image",
@@ -227,21 +235,33 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "We tested mid-fidelity prototypes in unmoderated sessions. People liked both pieces: personalization felt like a nice-to-have, but a quick and easy one, and engagement depended on why they'd made the account. The team's bet on an ad-free reward didn't land, though. Nobody found three months without ads worth finishing every step for.",
+            body: "With a baseline in place, we tested the early designs with users to validate our decisions and see how people responded to a new experience. We ran unmoderated sessions with mid-fidelity prototypes, asking participants to walk through the onboarding steps and give feedback at different points along the way.",
           },
           {
             type: "text",
-            body: "So I refocused the experience on what personalization does for you instead of what you get for finishing. I worked with our content designer to reframe the copy, and brought the visuals closer to the inbox so it felt like part of the product, modernizing a few design system pieces without breaking from it.",
+            body: "The team also had a hypothesis: that an incentive like an ad-free experience would motivate people to complete every step. We tested that too.",
           },
           {
-            type: "image",
-            src: "/images/onboarding/final-flow.png",
-            alt: "Final personalization flow: personalize your inbox, create your look, style your inbox, notification preferences, and a welcome screen",
-            caption: "The final personalization flow.",
+            type: "text",
+            body: "Participants responded well to both the one-time flow and the sticky tasks. The top feedback was that personalization was still a nice-to-have, but a quick and easy way to make the inbox theirs. How engaged people were depended a lot on why they'd created the account. The incentive didn't work, though: participants didn't find the benefit worth completing every step for.",
+          },
+          {
+            type: "text",
+            body: "We took those findings and redesigned the experience to focus on the benefits of personalization instead. I worked with a content designer to better frame the copy in the flow, and iterated on the visuals so they felt like part of the inbox. That meant modernizing some elements of our design system without making the experience feel drastically different from what people knew.",
+          },
+          {
+            type: "image-row",
+            images: [
+              { src: "/images/onboarding/final-look.png", crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 }, alt: "Final onboarding step 'Create your look' with light, medium and dark appearance options and theme colors", label: "Create your look" },
+              { src: "/images/onboarding/final-notifications.png", crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 }, alt: "Final onboarding step 'Set notification preferences' with a desktop notifications toggle", label: "Notifications" },
+              { src: "/images/onboarding/final-welcome.png", crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 }, alt: "Final onboarding screen 'Welcome to Yahoo Mail: your new inbox is ready'", label: "Welcome" },
+            ],
+            caption: "The final personalization flow, shown right after sign-up.",
           },
           {
             type: "image",
             src: "/images/onboarding/sticky-onboarding.png",
+            crop: { x: 0.0242, y: 0.0352, w: 0.9513, h: 0.9244, imageRatio: 2400 / 1561 },
             alt: "Yahoo Mail inbox with a 'Welcome to your inbox' card listing four setup steps: choose your look, turn on notifications, sync your contacts, add another account",
             caption: "The sticky card in the inbox: four steps, and you can finish later.",
           },
@@ -253,7 +273,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "We A/B tested where personalization should appear, right after sign-up or after landing in the inbox, and tested the sticky card separately. Showing it before the inbox won, and that's what shipped. Onboarding click-through rose 10%, and 27% of new users completed it.",
+            body: "We A/B tested the new onboarding with new users. One test compared showing the personalization flow right after sign-up, before people land in their inbox, against showing it right after they land. A separate test measured how well the sticky onboarding worked.",
+          },
+          {
+            type: "text",
+            body: "Once the experiment wrapped up, the team moved forward with showing the new onboarding before people land in their inbox. We increased the onboarding's click-through rate by 10% and reached a 27% completion rate.",
           },
         ],
       },
@@ -263,7 +287,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "This was the first larger initiative I led, on a two-month growth timeline: one month to design, one to build. Engineering limits surfaced along the way, and the scope kept shifting with what we learned. It taught me to work at the speed growth design needs without letting quality slip.",
+            body: "This was the first larger initiative I led independently, working with several cross-functional partners. It taught me to embrace the speed of growth design without compromising on quality. A few things shaped that.",
+          },
+          {
+            type: "text",
+            body: "Time constraints: as a growth initiative, the project needed fast iteration and implementation. Two months, one for design and one for development, meant prioritizing carefully. Engineering limitations: as we went, some design features turned out to be hard to build, and close collaboration with engineering kept the experience intact while working within those limits. An iterative process: the scope kept evolving with user feedback, technical constraints and strategy, which took flexibility and adapting to changing priorities.",
           },
         ],
       },

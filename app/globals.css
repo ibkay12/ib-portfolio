@@ -336,8 +336,4 @@ body {
   margin-top: 0;
 }
 
-/* Comfortable line length for case study text (~75 characters at 16px).
-   Images, captions and the intro's two columns keep the full 800px. */
-.cs-grid main p:not(figure p, .overview-columns p) {
-  max-width: 640px !important;
-}
+/* Case study paragraphs run the full 800px, matching the images (per IB). */
