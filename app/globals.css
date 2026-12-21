@@ -138,6 +138,37 @@ button:focus-visible {
   }
 }
 
+/* Wide screens (1400px+): the side margin is wide enough to hold the menu,
+   so it moves out into the left margin and the text spans the full layout
+   width, the same width as the header image. Narrower screens keep the menu
+   beside the text, since their margins are too thin to fit it. */
+@media (min-width: 1400px) {
+  .cs-grid {
+    grid-template-columns: var(--page-pad) minmax(0, 1fr) var(--page-pad);
+    column-gap: 0;
+    padding: 0;
+  }
+
+  .cs-grid > aside {
+    grid-column: 1;
+    justify-self: end;
+    margin-right: var(--cs-gap);
+  }
+
+  .cs-grid > div {
+    grid-column: 2;
+  }
+
+  .cs-grid main {
+    max-width: none;
+  }
+
+  .grid-breakout {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
 /* Safety net: nothing decorative can cause sideways scrolling. */
 body {
   overflow-x: clip;
