@@ -173,7 +173,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
       // Natalie Almosa-style two-column row under the lead line.
       columns: [
-        { label: "My Role", text: "Lead product designer, end to end: from the first placement explorations to a motion prototype I built in Claude Code. Shipped on web, iOS and Android in 2025." },
+        { label: "My Role", text: "Lead product designer, end to end. I prototyped the motion in Claude Code, and it shipped on web, iOS and Android in 2025." },
         { label: "The Problem", text: "AI summaries were on by default for 48 million daily users. Nobody asked for them, they were sometimes wrong, and they were expensive to run." },
       ],
     },
@@ -216,7 +216,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: [{ text: "Yahoo Mail had AI summaries on by default across the inbox list, message read, and contextual actions, and none of the 48 million daily users who saw them asked for it. They were inaccurate often enough that a school principal contacted Customer Care over a misleading summary, and running that inference for every user on every email was expensive to match. The fix wasn't removing the feature though. Earlier data showed summaries drove a 14.56% lift in message open rates, so the value was real. What needed to change was consent: cost and user trust were pointing at the same answer independently." }],
+            body: "It wasn't just theory: a school principal contacted Customer Care over a misleading summary. But removing summaries wasn't the answer either, since they'd driven a 14.56% lift in message open rates. What needed to change was consent.",
           },
           {
             type: "image",
