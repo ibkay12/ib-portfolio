@@ -471,7 +471,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {/* With an intro, the title sits above the header, on the page background. */}
           {cs.overview && (
             <div className={cs.navSections ? "grid-breakout" : undefined}>
-              <h1 className="font-display" style={{ fontSize: "clamp(2.25rem, 5vw, 3.25rem)", fontWeight: 400, lineHeight: 1.05, letterSpacing: "-0.02em", color: "var(--text)", textAlign: "center", padding: "3.5rem 0 2.5rem" }}>
+              <h1 className="font-display" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.03em", color: "var(--text)", textAlign: "center", padding: "1.75rem 0 1.5rem" }}>
                 {cs.title}
               </h1>
             </div>
@@ -500,7 +500,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
               }}
             />
           )}
-          <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: cs.overview ? "4rem 2.5rem 0" : "2.5rem 2.5rem 0" } : undefined}>
+          <div style={cs.navSections ? { position: "relative", zIndex: 1, padding: cs.overview ? "0 2.5rem" : "2.5rem 2.5rem 0" } : undefined}>
           <header style={{ margin: cs.navSections ? undefined : "0 auto", padding: cs.navSections ? 0 : "4rem var(--page-pad) 3rem" }}>
               {/* With an intro, the title moves below the header (see #overview). */}
               {!cs.overview && <h1 className="font-display" style={{
