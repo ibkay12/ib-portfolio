@@ -310,10 +310,10 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
           },
           {
             type: "image",
-            src: "/images/ai-summaries/solution-web-message-read.png",
-            alt: "Web message read with Summarize button in message header",
+            src: "/images/ai-summaries/final-message-read.webp",
+            crop: { x: 0.05, y: 0.071, w: 0.9, h: 0.835, imageRatio: 2000 / 1208 },
+            alt: "Web message read with Summarize and Add to calendar buttons in the message header, beside the sender's Visit site button",
             caption: "Web message read: Summarize lives in the message header.",
-            placeholder: true,
           },
           {
             type: "image-row",
