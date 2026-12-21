@@ -315,3 +315,18 @@ body {
 .media-frame--bleed .media-frame-screen {
   border-radius: 10px;
 }
+
+/* Natalie-style intro row: role | problem, stacked on small screens. */
+.overview-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 700px) {
+  .overview-columns {
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+  }
+}

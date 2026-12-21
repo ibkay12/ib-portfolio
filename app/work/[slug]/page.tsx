@@ -171,6 +171,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview: {
       lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
+      // Natalie Almosa-style two-column row under the lead line.
+      columns: [
+        { label: "My role", text: "Lead product designer, end to end: from the first placement explorations to a motion prototype I built in Claude Code. Shipped on web, iOS and Android in 2025." },
+        { label: "The problem", text: "AI summaries were on by default for 48 million daily users. Nobody asked for them, they were sometimes wrong, and they were expensive to run." },
+      ],
     },
     navSections: [
       { id: "overview", label: "Introduction" },
@@ -206,7 +211,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     },
     sections: [
       {
-        title: "",
+        title: "On by Default, Asked for by No One",
         id: "why-this-needed-to-change",
         content: [
           {
@@ -419,7 +424,7 @@ type CaseStudy = {
   intro?: string;
   /** Natalie Almosa-style intro under the header: a dark lead line, a gray
       paragraph about the role, then small label/value rows. */
-  overview?: { lead: string; body: string; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop }; video?: { src: string; poster: string; label: string; caption?: string } };
+  overview?: { lead: string; body: string; columns?: { label: string; text: string }[]; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop }; video?: { src: string; poster: string; label: string; caption?: string } };
   navSections?: { id: string; label: string }[];
   sections: Section[];
 };
@@ -483,7 +488,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                 // than 100vw (which includes the scrollbar and caused sideways scroll).
                 left: "calc(-1 * var(--page-pad))",
                 right: "calc(-1 * var(--page-pad))",
-                background: "var(--backdrop)",
+                background: "none", // no gradient behind the header image (per IB)
                 zIndex: 0,
               }}
             />
@@ -600,9 +605,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
               {cs.overview.lead}
             </p>
-            <p style={{ fontSize: 16, lineHeight: 1.5, color: "#6e6e6e", marginTop: 8 }}>
-              {cs.overview.body}
-            </p>
+            {cs.overview.columns ? (
+              <div className="overview-columns">
+                {cs.overview.columns.map(c => (
+                  <div key={c.label}>
+                    <h2 style={{ fontSize: 14, fontWeight: 400, color: "#6e6e6e", marginBottom: 6 }}>{c.label}</h2>
+                    <p style={{ fontSize: 16, lineHeight: 1.5, color: "var(--text)" }}>{c.text}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p style={{ fontSize: 16, lineHeight: 1.5, color: "#6e6e6e", marginTop: 8 }}>
+                {cs.overview.body}
+              </p>
+            )}
             {cs.overview.video ? (
               <figure style={{ marginTop: "2rem", marginBottom: 0 }}>
                 <span className="media-frame" style={{ borderRadius: 12 }}>
