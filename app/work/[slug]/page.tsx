@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { Instrument_Serif } from "next/font/google";
+
+// Serif for case study titles only; everything else stays Helvetica.
+const titleSerif = Instrument_Serif({ subsets: ["latin"], weight: "400", display: "swap" });
 import { notFound } from "next/navigation";
 import { MediaFrame, type Crop } from "../../components/MediaFrame";
 import { BeforeAfterSlider } from "../../components/BeforeAfterSlider";
@@ -164,15 +168,15 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     title: "AI Summaries Review",
     description: "",
     role: "Lead Product Designer",
-    timeline: "2025",
+    timeline: "2026",
     tags: ["AI", "Mail Intelligence", "Growth"],
     stats: [],
     // DRAFT copy, written from the case study and resume. Add team names if you want a Team row.
     overview: {
-      body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
+      body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2026.",
       // Natalie Almosa-style two-column row under the lead line.
       columns: [
-        { label: "My Role", text: "Lead product designer, end to end. I prototyped the motion in Claude Code, and it shipped on web, iOS and Android in 2025." },
+        { label: "My Role", text: "Lead product designer, end to end. I prototyped the motion in Claude Code, and it shipped on web, iOS and Android in 2026." },
         { label: "The Problem", text: "AI summaries were on by default for 48 million daily users. Nobody asked for them, they were sometimes wrong, and they were expensive to run." },
       ],
     },
@@ -471,7 +475,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {/* With an intro, the title sits above the header, on the page background. */}
           {cs.overview && (
             <div className={cs.navSections ? "grid-breakout" : undefined}>
-              <h1 className="font-display" style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", fontWeight: 600, lineHeight: 1.02, letterSpacing: "-0.03em", color: "var(--text)", textAlign: "center", padding: "1.75rem 0 1.5rem" }}>
+              <h1 style={{ fontFamily: titleSerif.style.fontFamily, fontSize: "clamp(3rem, 7vw, 4.75rem)", fontWeight: 400, lineHeight: 1, letterSpacing: "-0.01em", color: "var(--text)", textAlign: "center", padding: "1.75rem 0 1.5rem" }}>
                 {cs.title}
               </h1>
             </div>

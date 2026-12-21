@@ -19,7 +19,7 @@ const WORK = [
     title: "AI Summaries Review",
     description: "Bringing AI-powered email intelligence to the surface — designing for trust and relevance.",
     tags: ["AI", "Mail Intelligence", "Growth"],
-    year: "2025",
+    year: "2026",
   },
   {
     slug: "search-by-sender",
