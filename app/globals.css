@@ -263,11 +263,12 @@ body {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 6px 20px rgba(0, 0, 0, 0.045);
 }
 
-/* Header image: wider than the text layout (up to 1400px, 84px from the
-   window edge at most) and centred on the page. The header clips its bottom. */
+/* Header image: spans the site's full layout width, edge to edge with the logo
+   and footer, centred on the page. The header clips its bottom. */
 .hero-media {
   position: relative;
-  width: min(1400px, calc(100vw - 2 * clamp(1rem, 6vw, 84px)));
+  /* Same side margins as the rest of the site (logo, nav, footer). */
+  width: calc(100vw - 2 * var(--page-pad));
   left: 50%;
   transform: translateX(-50%);
   margin-top: 0.5rem;
