@@ -169,7 +169,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     stats: [],
     // DRAFT copy, written from the case study and resume. Add team names if you want a Team row.
     overview: {
-      lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
       // Natalie Almosa-style two-column row under the lead line.
       columns: [
@@ -216,7 +215,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
         content: [
           {
             type: "text",
-            body: "It wasn't just theory: a school principal contacted Customer Care over a misleading summary. But removing summaries wasn't the answer either, since they'd driven a 14.56% lift in message open rates. What needed to change was consent.",
+            body: [{ text: "Yahoo Mail had AI summaries on by default across the inbox list, message read, and contextual actions, and none of the 48 million daily users who saw them asked for it. They were inaccurate often enough that a school principal contacted Customer Care over a misleading summary, and running that inference for every user on every email was expensive to match. The fix wasn't removing the feature though. Earlier data showed summaries drove a 14.56% lift in message open rates, so the value was real. What needed to change was consent: cost and user trust were pointing at the same answer independently." }],
           },
           {
             type: "image",
@@ -432,7 +431,7 @@ type CaseStudy = {
   intro?: string;
   /** Natalie Almosa-style intro under the header: a dark lead line, a gray
       paragraph about the role, then small label/value rows. */
-  overview?: { lead: string; body: string; columns?: { label: string; text: string }[]; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop }; video?: { src: string; poster: string; label: string; caption?: string } };
+  overview?: { lead?: string; body: string; columns?: { label: string; text: string }[]; meta?: { label: string; value: string }[]; image?: { src: string; alt: string; caption?: string; crop?: Crop }; video?: { src: string; poster: string; label: string; caption?: string } };
   navSections?: { id: string; label: string }[];
   sections: Section[];
 };
@@ -610,9 +609,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
       <main style={{  margin: "0 auto", padding: cs.navSections ? "0 0 6rem" : "0 var(--page-pad) 6rem" }}>
         {cs.overview && (
           <section id="overview" aria-label="Introduction" style={{ paddingTop: "3.5rem", scrollMarginTop: "6rem" }}>
-            <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
-              {cs.overview.lead}
-            </p>
+            {cs.overview.lead && (
+              <p style={{ fontSize: 18, lineHeight: 1.35, color: "var(--text)", fontWeight: 400 }}>
+                {cs.overview.lead}
+              </p>
+            )}
             {cs.overview.columns ? (
               <div className="overview-columns">
                 {cs.overview.columns.map(c => (

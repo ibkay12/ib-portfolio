@@ -330,3 +330,8 @@ body {
     gap: 2.5rem;
   }
 }
+
+/* With no lead line above, the columns start the section. */
+.overview-columns:first-child {
+  margin-top: 0;
+}
