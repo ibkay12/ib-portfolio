@@ -7,7 +7,7 @@ import { SectionNav } from "../../components/SectionNav";
 import { Logo } from "../../components/Logo";
 import { LoopingVideo } from "../../components/LoopingVideo";
 import { RiveAnimation } from "../../components/RiveAnimation";
-import { LottieAnimation } from "../../components/LottieAnimation";
+import { LottieAnimation, type LottieOverlay } from "../../components/LottieAnimation";
 
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
@@ -171,19 +171,6 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     overview: {
       lead: "AI summaries in Yahoo Mail went from always on to on demand: something people choose, not something that happens to them.",
       body: "I was the lead product designer, end to end, from the first placement explorations to a motion prototype I built in Claude Code. It shipped across web, iOS and Android in 2025.",
-      video: {
-        src: "/videos/ai-summaries/summarize-prototype.mp4",
-        poster: "/videos/ai-summaries/summarize-prototype-poster.jpg",
-        label: "Prototype of the message read view: clicking Summarize in the message header shows a Summarizing state, then the summary appears.",
-        caption: "The prototype: Summarize waits in the message header until you ask, then the summary loads in place.",
-      },
-      image: {
-        src: "/images/ai-summaries/final-message-read.webp",
-        // Trims the white margin and baked shadow; the page adds its own frame.
-        crop: { x: 0.05, y: 0.071, w: 0.9, h: 0.835, imageRatio: 2000 / 1208 },
-        alt: "Final Yahoo Mail message read view with Summarize and Add to calendar buttons in the message header, beside the sender's Visit site button",
-        caption: "The final message read view: Summarize waits in the message header until you ask for it.",
-      },
     },
     navSections: [
       { id: "overview", label: "Introduction" },
@@ -195,6 +182,12 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
     heroImage: {
       src: "/images/ai-summaries/hero.png",
+      // The header plays the prototype recording instead of a still.
+      video: {
+        src: "/videos/ai-summaries/summarize-prototype.mp4",
+        poster: "/videos/ai-summaries/summarize-prototype-poster.jpg",
+        label: "Prototype of the message read view: clicking Summarize in the message header shows a Summarizing state, then the summary appears.",
+      },
       // Trims the heavy shadow baked into the PNG; the page adds a soft one.
       crop: { x: 0.0475, y: 0.0662, w: 0.905, h: 0.72, imageRatio: 6688 / 4040 }, // most of the window; cut off at the header edge
       alt: "Yahoo Mail inbox with a 'Turn on message summaries?' banner previewing summarized emails",
@@ -288,11 +281,19 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             body: "Users had just had summaries turned off, so \"Turn on message summaries?\" needed to show, not tell. The onboarding card animates through a real email instead, subject line into a shimmer transition into the summary, prototyped in Claude Code before engineering started so we could test the motion early.",
           },
           {
-            type: "lottie",
-            src: "/lottie/ai-summaries-web.json",
-            ratio: "1100 / 264",
-            label: "Web onboarding animation: a real email's subject line shimmers and turns into its AI summary.",
-            caption: "The onboarding motion on web: a real subject line shimmers into its summary.",
+            type: "image-lottie",
+            src: "/images/ai-summaries/onboarding-web.png",
+            // Window only (trims Figma's dark export border).
+            crop: { x: 0.049, y: 0.0693, w: 0.9019, h: 0.8376, imageRatio: 1672 / 1010 },
+            alt: "Yahoo Mail inbox with a 'Turn on message summaries?' banner previewing summarized emails",
+            lottie: {
+              src: "/lottie/ai-summaries-web.json",
+              ratio: "1100 / 264",
+              // The banner's preview list, measured in the export (606,255 to 1143,384).
+              overlay: { left: 34.75, top: 21.87, width: 35.68 },
+              label: "Animation in the banner: each email's subject line shimmers and turns into its AI summary.",
+            },
+            caption: "The onboarding banner shows real emails turning into summaries, instead of describing the feature.",
           },
         ],
       },
@@ -323,22 +324,11 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
             size: "phone",
             images: [
               {
-                src: "/images/ai-summaries/onboarding-mobile.png",
-                alt: "Mobile onboarding bottom sheet asking to turn on message summaries",
-              },
-              {
                 src: "/images/ai-summaries/solution-mobile-message-read.png",
-                alt: "Mobile message read with Summarize button",
+                alt: "Mobile message read with a Summarize button under the subject line",
               },
             ],
-            caption: "On mobile: the opt-in becomes a bottom sheet, and Summarize stays on demand.",
-          },
-          {
-            type: "rive",
-            src: "/rive/ai-summaries-onboarding.riv",
-            label: "Mobile onboarding animation: a real email's subject line shimmers and turns into its AI summary.",
-            maxWidth: 440, // phone-sheet width, so the card isn't blown up
-            caption: "The same motion on mobile, inside the bottom sheet.",
+            caption: "On mobile: Summarize sits under the subject line, on demand.",
           },
         ],
       },
@@ -374,6 +364,14 @@ type ContentBlock =
   | { type: "video"; src: string; caption?: string; placeholder?: boolean }
   | { type: "rive"; src: string; label: string; caption?: string; stateMachine?: string; artboard?: string; maxWidth?: number }
   | { type: "lottie"; src: string; label: string; ratio: string; caption?: string }
+  | {
+      type: "image-lottie";
+      src: string;
+      crop: Crop;
+      alt: string;
+      caption?: string;
+      lottie: { src: string; ratio: string; overlay: LottieOverlay; label: string };
+    }
   | {
       type: "image-row";
       /** "phone" caps each image at 300px so portrait screens don't get huge. */
@@ -412,7 +410,7 @@ type CaseStudy = {
   stats: Stat[];
   summary?: Summary;
   tagline?: string;
-  heroImage?: { src: string; alt: string; crop?: Crop };
+  heroImage?: { src: string; alt: string; crop?: Crop; video?: { src: string; poster: string; label: string } };
   heroMedia?: {
     before: { src: string; alt: string; placeholder?: boolean };
     after: { src: string; alt: string; placeholder?: boolean };
@@ -567,14 +565,20 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           {cs.heroImage && (
             // Wider than the text layout and cut off at the bottom of the header, like Natalie's.
             <div className={cs.navSections ? "hero-media" : undefined} style={cs.navSections ? undefined : { margin: "0 var(--page-pad) 4rem" }}>
-              <MediaFrame
-                src={cs.heroImage.src}
-                alt={cs.heroImage.alt}
-                crop={cs.heroImage.crop}
-                bare
-                kind="image"
-                style={{ borderRadius: "12px 12px 0 0" }}
-              />
+              {cs.heroImage.video ? (
+                <span className="media-frame-screen" style={{ display: "block" }}>
+                  <LoopingVideo src={cs.heroImage.video.src} poster={cs.heroImage.video.poster} label={cs.heroImage.video.label} />
+                </span>
+              ) : (
+                <MediaFrame
+                  src={cs.heroImage.src}
+                  alt={cs.heroImage.alt}
+                  crop={cs.heroImage.crop}
+                  bare
+                  kind="image"
+                  style={{ borderRadius: "12px 12px 0 0" }}
+                />
+              )}
             </div>
           )}
           </div>
@@ -704,6 +708,17 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
                         </div>
                       ))}
                     </div>
+                    {block.caption && (
+                      <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
+                    )}
+                  </figure>
+                );
+                if (block.type === "image-lottie") return (
+                  <figure key={j} style={{ marginTop: "1.5rem", marginBottom: 0 }}>
+                    <span style={{ display: "block", position: "relative" }}>
+                      <MediaFrame src={block.src} alt={block.alt} crop={block.crop} kind="image" style={{ borderRadius: 12 }} />
+                      <LottieAnimation src={block.lottie.src} label={block.lottie.label} ratio={block.lottie.ratio} overlay={block.lottie.overlay} />
+                    </span>
                     {block.caption && (
                       <figcaption style={{ fontSize: 12, color: "var(--muted)", marginTop: "0.5rem", letterSpacing: "0.02em", textAlign: "center" }}>{block.caption}</figcaption>
                     )}

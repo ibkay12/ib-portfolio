@@ -8,7 +8,10 @@ import type { AnimationItem } from "lottie-web";
  * a11y: labelled as an image; visible pause/play button (same as LoopingVideo);
  * no autoplay when reduced motion is requested (first frame shows instead).
  */
-export function LottieAnimation({ src, label, ratio }: { src: string; label: string; ratio: string }) {
+/** Where to draw the animation over an image, as % of the image's box. */
+export type LottieOverlay = { left: number; top: number; width: number };
+
+export function LottieAnimation({ src, label, ratio, overlay }: { src: string; label: string; ratio: string; overlay?: LottieOverlay }) {
   const boxRef = useRef<HTMLSpanElement>(null);
   const animRef = useRef<AnimationItem | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -45,9 +48,16 @@ export function LottieAnimation({ src, label, ratio }: { src: string; label: str
   }
 
   return (
-    <span style={{ display: "block", position: "relative" }}>
-      <span ref={boxRef} role="img" aria-label={label} style={{ display: "block", width: "100%", aspectRatio: ratio }} />
-      <button type="button" className="video-toggle" onClick={toggle} aria-label={playing ? "Pause animation" : "Play animation"}>
+    <span style={overlay ? { position: "absolute", inset: 0, pointerEvents: "none" } : { display: "block", position: "relative" }}>
+      <span
+        ref={boxRef}
+        role="img"
+        aria-label={label}
+        style={overlay
+          ? { position: "absolute", left: `${overlay.left}%`, top: `${overlay.top}%`, width: `${overlay.width}%`, aspectRatio: ratio, background: "#fff" } // covers the still list underneath
+          : { display: "block", width: "100%", aspectRatio: ratio }}
+      />
+      <button type="button" className="video-toggle" style={{ pointerEvents: "auto" }} onClick={toggle} aria-label={playing ? "Pause animation" : "Play animation"}>
         {playing ? (
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor" /></svg>
         ) : (
