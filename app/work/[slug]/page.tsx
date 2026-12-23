@@ -15,66 +15,130 @@ import { LottieAnimation, type LottieOverlay } from "../../components/LottieAnim
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
   "search-by-sender": {
+    // Text only for now: waiting on IB's Figma link for the header and section images.
+    // TO CONFIRM WITH IB: sender as the #1 search intent, and the "more likely to
+    // compose" finding in the Reflection.
     title: "Search by Sender",
-    description: "A new search behavior that lets users find emails by who sent them and the experiments that proved it out.",
+    // Empty, like the other case studies: MY ROLE / THE PROBLEM replace the old header summary.
+    description: "",
     role: "Lead Product Designer",
     timeline: "2024",
     tags: ["Search", "Experiment", "Growth"],
-    stats: [
-      { label: "Search success rate", value: "+0.58%" },
-      { label: "Successful searches", value: "+4.95%" },
-      { label: "Search ad clicks", value: "+5.0%" },
+    stats: [],
+    overview: {
+      body: "",
+      columns: [
+        { label: "My Role", text: "Lead product designer on search. I owned the experience from autocomplete through results, working with the Mail Intelligence, Ads and Core XP teams, and ran the experiment. 2024." },
+        { label: "The Problem", text: "Looking for emails from a specific person was the most common search in Yahoo Mail, and it had no dedicated experience. People typed a name and got a wall of results." },
+      ],
+    },
+    navSections: [
+      { id: "overview", label: "Introduction" },
+      { id: "a-name-is-not-a-keyword", label: "Discovery" },
+      { id: "three-ways-to-find-a-person", label: "Exploration" },
+      { id: "designing-the-chip", label: "Design Decisions" },
+      { id: "from-a-name-to-a-person", label: "The Solution" },
+      { id: "results", label: "Results" },
+      { id: "reflection", label: "Reflection" },
     ],
     sections: [
       {
-        number: "01",
-        title: "Context",
-        body: "Search is the power move in Yahoo Mail. When users know what they're looking for, search is the fastest path but sender-based search, the most common intent, had no dedicated experience. Users typed a name and got a wall of results with no way to orient.",
+        title: "",
+        id: "why-this-needed-to-change",
+        content: [
+          {
+            type: "text",
+            body: "When people know what they're looking for, search is the fastest way to get there. But searching for a sender meant relying on workarounds: typing a name, scanning the results by hand, then trying again with a different spelling. It was a problem for the business too, because failed searches don't surface ads.",
+          },
+        ],
       },
       {
-        number: "02",
-        title: "The Problem",
-        body: "Users searching by sender had to rely on workarounds: typing a name, manually scanning results, repeating searches with different spellings. Search felt broken for this job. The business problem: failed searches don't surface ads.",
+        title: "A Name Is Not a Keyword",
+        id: "a-name-is-not-a-keyword",
+        content: [
+          {
+            type: "text",
+            body: "Query analysis showed that sender was the number one search intent by volume. In usability sessions, we watched people fail the same search repeatedly. They didn't know the \"from:\" operator existed, and results weren't grouped by sender, so nothing on the page helped them recover.",
+          },
+          {
+            type: "text",
+            body: "That shaped our hypothesis. People were looking for emails from a person, not emails containing a name. If autocomplete recognized the sender, they would finish their searches faster and engage more with the results.",
+          },
+        ],
       },
       {
-        number: "03",
-        title: "My Role",
-        body: "Lead designer on the search surface. I owned the end-to-end experience from autocomplete through results, working across the Mail Intelligence team, Ads, and Core XP. I drove the design strategy and ran the experiment.",
+        title: "Three Ways to Find a Person",
+        id: "three-ways-to-find-a-person",
+        content: [
+          {
+            type: "text",
+            body: "I explored three approaches, each with a different engineering cost and a different chance of being discovered.",
+          },
+          {
+            type: "list",
+            items: [
+              { lead: "Autocomplete chip:", text: "Resolves the sender's identity inline, as you type." },
+              { lead: "Sender profile page:", text: "A separate, dedicated surface for each sender." },
+              { lead: "Hybrid:", text: "A chip in autocomplete that expands into a sender view." },
+            ],
+          },
+        ],
       },
       {
-        number: "04",
-        title: "Discovery",
-        body: "Query analysis showed sender was the #1 search intent by volume. Usability sessions revealed users failing searches repeatedly they didn't know to use the 'from:' operator, and results weren't grouped by sender. We had a clear gap between intent and experience.",
+        title: "Designing the Chip",
+        id: "designing-the-chip",
+        content: [
+          {
+            type: "text",
+            body: "We went with the autocomplete chip. Three details mattered most:",
+          },
+          {
+            type: "list",
+            items: [
+              { lead: "Similar names:", text: "How to handle several contacts who share a name or come close to it." },
+              { lead: "Telling senders apart:", text: "How to show the sender's email domain, so people can tell which one they want." },
+              { lead: "Sponsored results:", text: "Where to place an ad within one sender's results without breaking trust." },
+            ],
+          },
+        ],
       },
       {
-        number: "05",
-        title: "Early Directions",
-        body: "Three approaches explored: (1) autocomplete chip that resolves sender identity inline, (2) a dedicated sender profile page as a separate surface, (3) a hybrid chip in autocomplete that expands into a sender view. Each had different eng cost and discovery tradeoffs.",
+        title: "From a Name to a Person",
+        id: "from-a-name-to-a-person",
+        content: [
+          {
+            type: "text",
+            body: "The experience narrows as people commit. They start with an open search, autocomplete identifies the sender, and the results show only that sender's emails. From there, they can open the sender's profile and see their full email history.",
+          },
+        ],
       },
       {
-        number: "07",
-        title: "The Hypothesis",
-        body: "If we surface sender identity as a resolved chip in autocomplete, users will complete sender searches faster and engage more with results because we're matching the mental model they already have (I'm looking for emails from this person, not emails containing this name).",
+        title: "4.95% More Successful Searches",
+        id: "results",
+        content: [
+          {
+            type: "list",
+            items: [
+              { lead: "+4.95%", text: "successful searches" },
+              { lead: "+0.58%", text: "search success rate" },
+              { lead: "+5.0%", text: "search ad clicks" },
+            ],
+          },
+          {
+            type: "text",
+            body: "The lift in ad clicks was a surprise. Results scoped to one sender gave sponsored content a higher-intent context.",
+          },
+        ],
       },
       {
-        number: "08",
-        title: "Design Decisions",
-        body: "We went with the autocomplete chip approach. Key calls: how to handle ambiguous names (multiple contacts with similar names), how to surface the sender's email domain for disambiguation, and where to place the sponsored result within sender-scoped results without breaking the trust model.",
-      },
-      {
-        number: "09",
-        title: "The Solution",
-        body: "Entry point → autocomplete resolves sender identity → scoped results view → sender profile surface. The experience narrows as the user commits: from open query to identified sender to their full email history.",
-      },
-      {
-        number: "10",
-        title: "Impact",
-        body: "+0.58% search success rate · +4.95% successful searches · +5.0% search ad clicks. The ad click lift was a surprise scoped results created a higher-intent context for sponsored content.",
-      },
-      {
-        number: "11",
-        title: "Reflection",
-        body: "The experiment revealed something we didn't expect: users who used sender search were significantly more likely to compose a new email to that sender in the same session. The feature unlocked a behaviour we hadn't designed for.",
+        title: "A Behavior We Didn't Design For",
+        id: "reflection",
+        content: [
+          {
+            type: "text",
+            body: "The experiment also showed something we didn't expect. People who used sender search were significantly more likely to write a new email to that sender in the same session. We had designed a faster way to find old emails, and it turned out to be a way to start new ones.",
+          },
+        ],
       },
     ],
   },
