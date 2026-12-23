@@ -15,6 +15,7 @@ import { LottieAnimation, type LottieOverlay } from "../../components/LottieAnim
 // Case study data swap these out with real content as you write
 const CASE_STUDIES: Record<string, CaseStudy> = {
   "search-by-sender": {
+    draft: true, // hidden: text came from the June template and is not verified by IB
     // Text only for now: waiting on IB's Figma link for the header and section images.
     // TO CONFIRM WITH IB: sender as the #1 search intent, and the "more likely to
     // compose" finding in the Reflection.
@@ -143,6 +144,7 @@ const CASE_STUDIES: Record<string, CaseStudy> = {
     ],
   },
   "menu-clarity": {
+    draft: true, // hidden: text came from the June template and is not verified by IB
     title: "Menu Clarity / Orbit",
     description: "Redesigning Yahoo Mail's navigation as part of a full product redesign and proving it worked with data.",
     role: "Lead Product Designer",

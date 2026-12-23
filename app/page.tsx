@@ -13,6 +13,8 @@ const TICKER_ITEMS = [
   { label: "Search ad clicks", stat: "+5.0%" },
 ];
 
+// Search by Sender and Menu Clarity / Orbit are hidden (draft: true in
+// app/work/[slug]/page.tsx) until their placeholder text is replaced.
 const WORK = [
   {
     slug: "ai-summaries-review",
@@ -20,20 +22,6 @@ const WORK = [
     description: "Bringing AI-powered email intelligence to the surface — designing for trust and relevance.",
     tags: ["AI", "Mail Intelligence", "Growth"],
     year: "2026",
-  },
-  {
-    slug: "search-by-sender",
-    title: "Search by Sender",
-    description: "A new search behavior that lets users find emails by who sent them and the experiments that proved it out.",
-    tags: ["Search", "Experiment", "Growth"],
-    year: "2024",
-  },
-  {
-    slug: "menu-clarity",
-    title: "Menu Clarity / Orbit",
-    description: "Redesigning Yahoo Mail's navigation as part of a full product redesign and proving it worked with data.",
-    tags: ["Systems", "Navigation", "Experiment"],
-    year: "2023",
   },
   {
     slug: "new-user-onboarding",
